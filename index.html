@@ -149,7 +149,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
 .methods button[aria-pressed=true]{border:2px solid var(--green);padding:calc(.875rem - 1px) calc(1rem - 1px)}
 .methods em{font-style:normal;font-weight:600;text-decoration:underline;margin-top:.25rem}.methods [aria-pressed=true] em{color:var(--green);text-decoration:none}
 @media (min-width:700px){.methods{grid-template-columns:1fr 1fr}}
-.alt{margin:.75rem 0;padding:.625rem .875rem;background:var(--tint);border-radius:6px}.alt p{margin:.25rem 0}.other{margin:1rem 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.alt{margin:.75rem 0;padding:.625rem .875rem;background:var(--tint);border-radius:6px}.alt p{margin:.25rem 0}.alt summary{font-weight:600}.by{margin:.5rem 0}.by summary{font-weight:400;color:var(--soft)}.by strong{color:var(--ink)}.by u{font-weight:600;color:var(--ink);text-underline-offset:.2em}@media print{.by u{display:none}}
 
 @media (min-width:860px){.stepper,.back{max-width:30rem}}
 
@@ -1296,7 +1296,7 @@ const W = (() => {
       about_surya: ['Uses the formulas of an ancient Indian text. The printed Bangalore Press and Sringeri Matha panchangas we compared agree with it closely.', 'ಪ್ರಾಚೀನ ಗ್ರಂಥದ ಸೂತ್ರಗಳಿಂದ ಲೆಕ್ಕ. ನಾವು ಹೋಲಿಸಿ ನೋಡಿದ ಬೆಂಗಳೂರು ಪ್ರೆಸ್, ಶೃಂಗೇರಿ ಮಠದ ಮುದ್ರಿತ ಪಂಚಾಂಗಗಳಿಗೆ ಇದು ಬಹಳ ಹತ್ತಿರ.'], about_drik: ['Uses where the Sun and Moon really are in the sky today. Many apps and some panchangas follow it.', 'ಆಕಾಶದಲ್ಲಿ ಸೂರ್ಯ ಚಂದ್ರರ ನಿಜ ಸ್ಥಾನಗಳಿಂದ ಲೆಕ್ಕ. ಅನೇಕ ಆ್ಯಪ್‌ಗಳು, ಕೆಲವು ಪಂಚಾಂಗಗಳು ಇದನ್ನು ಪಾಲಿಸುತ್ತವೆ.'],
       inUse: ['✓ In use', '✓ ಈಗ ಬಳಕೆಯಲ್ಲಿದೆ'], switchTo: ['Switch to this', 'ಇದಕ್ಕೆ ಬದಲಿಸಿ'], basisN: ['The two can differ by a few hours, and now and then by a day for a festival or by a birth star. Neither is a mistake.', 'ಎರಡಕ್ಕೂ ಕೆಲವು ಗಂಟೆಗಳ ವ್ಯತ್ಯಾಸ ಇರಬಹುದು. ಕೆಲವೊಮ್ಮೆ ಹಬ್ಬದ ದಿನ, ಜನ್ಮ ನಕ್ಷತ್ರವೂ ಬದಲಾಗಬಹುದು. ಯಾವುದೂ ತಪ್ಪಲ್ಲ.'],
       by_surya: ['By the traditional method (Surya Siddhanta)', 'ಸಾಂಪ್ರದಾಯಿಕ ಪದ್ಧತಿ (ಸೂರ್ಯ ಸಿದ್ಧಾಂತ) ಪ್ರಕಾರ'], by_drik: ['By the modern method (Drik)', 'ದೃಕ್ ಪದ್ಧತಿ ಪ್ರಕಾರ'],
-      gives_surya: ['The traditional method (Surya Siddhanta) gives', 'ಸಾಂಪ್ರದಾಯಿಕ ಪದ್ಧತಿ (ಸೂರ್ಯ ಸಿದ್ಧಾಂತ) ಪ್ರಕಾರ:'], gives_drik: ['The modern method (Drik) gives', 'ದೃಕ್ ಪದ್ಧತಿ ಪ್ರಕಾರ:'], 
+      gives_surya: ['The traditional method gives', 'ಸಾಂಪ್ರದಾಯಿಕ ಪದ್ಧತಿ ಪ್ರಕಾರ:'], gives_drik: ['Drik gives', 'ದೃಕ್ ಪ್ರಕಾರ:'], 
       bothWhy: ['The two methods place the Moon slightly differently. Use the one your family or purohit follows.', 'ಎರಡು ಪದ್ಧತಿಗಳಲ್ಲಿ ಚಂದ್ರನ ಸ್ಥಾನ ಸ್ವಲ್ಪ ಬೇರೆ. ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಅಥವಾ ಪುರೋಹಿತರು ಪಾಲಿಸುವ ಪದ್ಧತಿ ಬಳಸಿ.'], useO: ['Use this one instead', 'ಬದಲಿಗೆ ಇದನ್ನು ಬಳಸಿ'],
       fits_surya: ['That matches the traditional method (Surya Siddhanta).', 'ಇದು ಸಾಂಪ್ರದಾಯಿಕ ಪದ್ಧತಿಗೆ (ಸೂರ್ಯ ಸಿದ್ಧಾಂತ) ಹೊಂದುತ್ತದೆ.'], fits_drik: ['That matches the modern method (Drik).', 'ಇದು ದೃಕ್ ಪದ್ಧತಿಗೆ ಹೊಂದುತ್ತದೆ.'],
       // a day
@@ -1332,7 +1332,7 @@ const W = (() => {
       using: ['Good times are checked against this star', 'ಒಳ್ಳೆಯ ಸಮಯಗಳನ್ನು ಈ ನಕ್ಷತ್ರಕ್ಕೆ ಹೋಲಿಸುತ್ತಿದ್ದೇವೆ'], editB: ['Change birth details', 'ಹುಟ್ಟಿದ ವಿವರ ಬದಲಿಸಿ'], rashi: ['Rashi', 'ರಾಶಿ'], letters: ['Naming letters', 'ಹೆಸರಿನ ಅಕ್ಷರಗಳು'], tithiB: ['Born on', 'ಹುಟ್ಟಿದ ತಿಥಿ'], nextB: ['Next birthday by tithi', 'ತಿಥಿ ಪ್ರಕಾರ ಮುಂದಿನ ಹುಟ್ಟುಹಬ್ಬ'],
       toldT: ['Were you told a different star?', 'ನಿಮಗೆ ಬೇರೆ ನಕ್ಷತ್ರ ಹೇಳಿದ್ದಾರೆಯೇ?'], toldP: ['Choose the star you were told. This shows when it ran and what could explain the difference.', 'ನಿಮಗೆ ಹೇಳಿದ ನಕ್ಷತ್ರ ಆರಿಸಿ. ಅದು ಯಾವಾಗ ಇತ್ತು, ವ್ಯತ್ಯಾಸ ಏಕೆ ಬಂದಿರಬಹುದು ಎಂದು ತೋರಿಸುತ್ತೇವೆ.'], useTold: ['Use the star I was told', 'ನನಗೆ ಹೇಳಿದ ನಕ್ಷತ್ರವನ್ನೇ ಬಳಸಿ'], toldN: ['For pujas and family ceremonies, people normally keep the star the family has always used.', 'ಪೂಜೆ, ಮನೆಯ ಕಾರ್ಯಗಳಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಮೊದಲಿನಿಂದ ಮನೆಯಲ್ಲಿ ಬಳಸುವ ನಕ್ಷತ್ರವನ್ನೇ ಬಳಸುತ್ತಾರೆ.'], hrs: ['h', 'ಗಂ.'], mins: ['min', 'ನಿ.'],
       // family
-      whoL: ['Whose times to show', 'ಯಾರ ಸಮಯ'], genN: ['General', 'ಎಲ್ಲರಿಗೂ'], addN: ['Add', 'ಸೇರಿಸಿ'], hasB: ['Birth details saved', 'ಹುಟ್ಟಿದ ವಿವರಗಳಿವೆ'], cancel: ['Cancel', 'ಬೇಡ'], savedIs: ['Saved star:', 'ಉಳಿಸಿದ ನಕ್ಷತ್ರ:'], yourStar: ['the star you saved', 'ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರ'], birthGives: ['The birth details give a different star:', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ ನಕ್ಷತ್ರ ಬೇರೆ:'], altWhy: ['Everything here follows the star you saved, except the dasha, the chart and the birthday, which follow the birth details.', 'ದಶೆ, ಜಾತಕ ಚಕ್ರ, ಹುಟ್ಟುಹಬ್ಬ ಮಾತ್ರ ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ಉಳಿದೆಲ್ಲವೂ ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ.'], fromB: ['From the birth details, not the star you saved.', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ ಅಲ್ಲ.'], copyT: ['Keep a copy', 'ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ'], copyP: ['Everyone here is saved only in this browser. Clearing its data or changing phones removes them. A copy is a small file you keep. It includes names and any birth details.', 'ಇಲ್ಲಿನ ವಿವರಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ. ಅದರ ಡೇಟಾ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಬದಲಿಸಿದರೆ ಹೋಗುತ್ತವೆ. ಪ್ರತಿ ಎಂದರೆ ನೀವು ಇಟ್ಟುಕೊಳ್ಳುವ ಚಿಕ್ಕ ಫೈಲ್. ಅದರಲ್ಲಿ ಹೆಸರುಗಳು, ಹುಟ್ಟಿದ ವಿವರಗಳು ಇರುತ್ತವೆ.'], saveC: ['Save a copy', 'ಪ್ರತಿ ಉಳಿಸಿ'], restC: ['Restore from a copy', 'ಪ್ರತಿಯಿಂದ ಮರಳಿ ತನ್ನಿ'], badFile: ['This file is not a copy from this site.', 'ಇದು ಈ ಸೈಟ್‌ನ ಪ್ರತಿ ಅಲ್ಲ.'],
+      whoL: ['Whose times to show', 'ಯಾರ ಸಮಯ'], genN: ['General', 'ಎಲ್ಲರಿಗೂ'], addN: ['Add', 'ಸೇರಿಸಿ'], hasB: ['Birth details saved', 'ಹುಟ್ಟಿದ ವಿವರಗಳಿವೆ'], cancel: ['Cancel', 'ಬೇಡ'], savedIs: ['Saved star:', 'ಉಳಿಸಿದ ನಕ್ಷತ್ರ:'], fitS: [', which gives the star you saved.', '. ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರ ಇದಕ್ಕೆ ಹೊಂದುತ್ತದೆ.'], sameR: ['The rashi is the same either way.', 'ಎರಡೂ ಪದ್ಧತಿಗಳಲ್ಲಿ ರಾಶಿ ಒಂದೇ.'], altDo: ['Check the birth time, or keep the star your family uses.', 'ಹುಟ್ಟಿದ ಸಮಯ ಸರಿಯೇ ನೋಡಿ, ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಬಳಸುವ ನಕ್ಷತ್ರವನ್ನೇ ಇಟ್ಟುಕೊಳ್ಳಿ.'], restBy: ['Good times and festivals:', 'ಒಳ್ಳೆಯ ಸಮಯ, ಹಬ್ಬಗಳು:'], birthGives: ['The birth details give a different star:', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ ನಕ್ಷತ್ರ ಬೇರೆ:'], altWhy: ['Everything here follows the star you saved, except the dasha, the chart and the birthday, which follow the birth details.', 'ದಶೆ, ಜಾತಕ ಚಕ್ರ, ಹುಟ್ಟುಹಬ್ಬ ಮಾತ್ರ ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ಉಳಿದೆಲ್ಲವೂ ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ.'], fromB: ['From the birth details, not the star you saved.', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ ಅಲ್ಲ.'], copyT: ['Keep a copy', 'ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ'], copyP: ['Everyone here is saved only in this browser. Clearing its data or changing phones removes them. A copy is a small file you keep. It includes names and any birth details.', 'ಇಲ್ಲಿನ ವಿವರಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ. ಅದರ ಡೇಟಾ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಬದಲಿಸಿದರೆ ಹೋಗುತ್ತವೆ. ಪ್ರತಿ ಎಂದರೆ ನೀವು ಇಟ್ಟುಕೊಳ್ಳುವ ಚಿಕ್ಕ ಫೈಲ್. ಅದರಲ್ಲಿ ಹೆಸರುಗಳು, ಹುಟ್ಟಿದ ವಿವರಗಳು ಇರುತ್ತವೆ.'], saveC: ['Save a copy', 'ಪ್ರತಿ ಉಳಿಸಿ'], restC: ['Restore from a copy', 'ಪ್ರತಿಯಿಂದ ಮರಳಿ ತನ್ನಿ'], badFile: ['This file is not a copy from this site.', 'ಇದು ಈ ಸೈಟ್‌ನ ಪ್ರತಿ ಅಲ್ಲ.'],
       // my jathakam
       saveNew: ['Save as a new person', 'ಹೊಸ ವ್ಯಕ್ತಿಯಾಗಿ ಉಳಿಸಿ'], saveJ: ['Save this jataka', 'ಈ ಜಾತಕ ಉಳಿಸಿ'],
       saveWhy: ['Not saved yet. If you save it, it stays only on this device.', 'ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ. ಉಳಿಸಿದರೆ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ.'],
@@ -1463,7 +1463,8 @@ const dayNear = d => d === today() ? t('today') : d === E.addDays(today(), 1) ? 
 const festivals = (a, b, c) => E.festivals(a, b, c).filter(f => W.fest[f.id]);
 const table = rows => `<table>${rows.filter(Boolean).join('')}</table>`;
 const until = x => S.lang ? `${x} ${t('until')}` : `${t('until')} ${x}`;
-const otherMethod = () => S.method === 'surya' ? 'drik' : 'surya';
+/** The method not in use. A jathakam may be worked out by another method than the rest of the site (chartMethod). */
+const otherMethod = () => E.getMethod() === 'surya' ? 'drik' : 'surya';
 /** One line at the bottom of every page: the method in use. It opens to what each method means and the choice between them. */
 const basisHtml = () => `<details><summary><span id="basisNow" role="status">${t('line_' + S.method)}</span> <u>${t('change')}</u></summary><p>${t('basisQ')}</p>
   <div class="methods" role="group" aria-label="${t('basisQ')}">${['surya', 'drik'].map(m => `<button type="button" data-method="${m}" aria-pressed="${m === S.method}"><strong>${t('name_' + m)}</strong><span>${t('about_' + m)}</span><em>${t(m === S.method ? 'inUse' : 'switchTo')}</em></button>`).join('')}</div>
@@ -1846,7 +1847,7 @@ function ugadiHtml(rs) {
 }
 /** Where the two methods put a birth in different periods now, says so; the page above then gives no meaning. */
 function differs(b, o) {
-  const now = Date.now(), [T, D] = (S.method === 'surya' ? [b, o] : [o, b]).map(x => running(x, now)); if (!T || !D) return '';
+  const now = Date.now(), [T, D] = (E.getMethod() === 'surya' ? [b, o] : [o, b]).map(x => running(x, now)); if (!T || !D) return '';
   const k = T.m.planet !== D.m.planet ? 'm' : T.a.planet !== D.a.planet ? 'a' : ''; return k && `<p class="msg">${t(k === 'm' ? 'maha' : 'antar')}: ${say('differ', w(W.planets, T[k].planet), monthYear(T[k].e), w(W.planets, D[k].planet), monthYear(D[k].e))}</p>`;
 }
 /** The same for a star that may fall in two rashis, with where the meanings come from. */
@@ -1869,7 +1870,14 @@ function gocharaTable(rashi) {
 function shareText(q, b, p) {
   const r = running(b, Date.now()), f = p => p.map((x, i) => `${w(W.planets, i)}: ${w(W.rashis, x.rashi)}`).join('\n');
   return [t('navJ') + (q.name ? ': ' + q.name : ''), `${dayLong(q.date)}, ${timeIn(b.t, q.city.tz)}, ${cityName(q.city)}`, `${t('star')}: ${starPada(b.star, b.pada)}`, b.alt && `${t('savedIs')} ${starPada(p.star, p.pada)}`, `${t('rashi')}: ${w(W.rashis, b.rashi)}`, `${t('lagna')}: ${w(W.rashis, b.lagna.rashi)}`,
-    r && `${t('dasha')}: ${w(W.planets, r.m.planet)}, ${w(W.planets, r.a.planet)} (${until(monthYear(r.a.e))})`, '', f(b.planets), '', t('by_' + S.method), Site.url].filter(x => x != null && x !== false).join('\n');
+    r && `${t('dasha')}: ${w(W.planets, r.m.planet)}, ${w(W.planets, r.a.planet)} (${until(monthYear(r.a.e))})`, '', f(b.planets), '', t('by_' + E.getMethod()), Site.url].filter(x => x != null && x !== false).join('\n');
+}
+const warnHtml = b => b.edge == null ? '' : `<p class="warn">${say('edge', w(W.stars, b.edge))}</p>`;
+/** The method for one person's jathakam: the one in use, unless only the other gives the star saved for them. The star a family uses then agrees with the chart. */
+function chartMethod(q, p) {
+  if (!p) return S.method;
+  const L = [S.method, S.method === 'surya' ? 'drik' : 'surya'].map(m => ({ m, b: E.using(m, () => E.birth(q.date, q.min, q.city)) })), star = x => x.b.star === p.star;
+  return (L.find(x => star(x) && (p.pada == null || x.b.pada === p.pada)) || L.find(x => star(x) && E.rashisOf(p).includes(x.b.rashi)) || L[0]).m;
 }
 /** The whole page for one birth. p is the saved person it belongs to, if any. */
 /** Buttons that keep a new chart. Each says whose record it changes; a person already saved changes only by their own button. */
@@ -1879,20 +1887,20 @@ function keepHtml() {
   const upd = say('updP', esc(personName(p))), add = t('saveNew'); return of ? btn('of', 'go', upd) + btn('new', 'link', add) : btn('new', 'go', add) + btn('of', 'link', upd);
 }
 function chartHtml(q, p) {
-  const b = E.birth(q.date, q.min, q.city), now = Date.now(), used = p && p.star === b.star && p.pada === b.pada, nb = b.masa.adhika ? null : E.tithiDay(b.masa.i, b.tithi, today(), S.city), warn = [], mine = p ? E.rashisOf(p) : [b.rashi], rs = mine.includes(b.rashi) ? [b.rashi] : mine;     // the saved star decides the rashi, as it does for good times
+  const b = E.birth(q.date, q.min, q.city), now = Date.now(), used = p && p.star === b.star && p.pada === b.pada, nb = b.masa.adhika ? null : E.tithiDay(b.masa.i, b.tithi, today(), S.city), mine = p ? E.rashisOf(p) : [b.rashi], rs = mine.includes(b.rashi) ? [b.rashi] : mine;     // the saved star decides the rashi, as it does for good times
   // people are often told a star that the birth details do not give; the page then leads with theirs and says what follows which
   const useT = x => p ? say('useFor', esc(personName(p)), starPada(x.star, x.pada)) : t('useO');
   const alt = b.alt = !!p && (p.star !== b.star || !mine.includes(b.rashi)), own = alt ? p : b, L = W.letters[own.star][S.lang].split(' ');
-  if (b.edge != null) warn.push(say('edge', w(W.stars, b.edge)));
-  const o = E.using(otherMethod(), () => E.birth(q.date, q.min, q.city)), same = o.star === b.star && o.pada === b.pada;
-  const two = same ? '' : `<div class="other"><p>${t('gives_' + otherMethod())} <strong>${starPada(o.star, o.pada)}</strong>, ${w(W.rashis, o.rashi)} ${t('rashi').toLowerCase()}.</p><p class="msg">${t('bothWhy')}</p>${alt && p.star === o.star && p.pada === o.pada ? '' : `<p class="acts"><button type="button" class="link" data-use="${o.star},${o.pada}">${useT(o)}</button></p>`}</div>`;
-  const lagna = `${w(W.rashis, b.lagna.rashi)} ${t('lagna').toLowerCase()}${b.lagnaEdge != null ? ` <small>(${say('lagnaEdge', w(W.rashis, b.lagnaEdge))})</small>` : ''}`, rashiOf = w(W.rashis, b.rashi) + ' ' + t('rashi').toLowerCase();
-  const head = alt ? `<h2 class="big">${starPada(p.star, p.pada)}</h2><p class="padam">${rashiName(p)} <small>(${t('yourStar')})</small></p><div class="alt"><p>${t('birthGives')} <strong>${starPada(b.star, b.pada)}</strong>, ${rashiOf}, ${lagna}.</p><p>${t('altWhy')}</p><p class="acts"><button type="button" class="link" data-use="${b.star},${b.pada}">${useT(b)}</button></p></div>`
-    : `<h2 class="big">${w(W.stars, b.star)}</h2><p class="padam">${t('padam')} ${b.pada + 1}, ${rashiOf} · ${lagna}</p>`;
+  const o = E.using(otherMethod(), () => E.birth(q.date, q.min, q.city)), same = o.star === b.star && o.pada === b.pada, rashiOf = x => w(W.rashis, x.rashi) + ' ' + t('rashi').toLowerCase();
+  const lagna = `${w(W.rashis, b.lagna.rashi)} ${t('lagna').toLowerCase()}${b.lagnaEdge != null ? ` <small>(${say('lagnaEdge', w(W.rashis, b.lagnaEdge))})</small>` : ''}`;
+  const head = alt ? `<h2 class="big">${starPada(p.star, p.pada)}</h2><p class="padam">${rashiName(p)} · ${lagna}</p>` : `<h2 class="big">${w(W.stars, b.star)}</h2><p class="padam">${t('padam')} ${b.pada + 1}, ${rashiOf(b)} · ${lagna}</p>`;
+  // one line says how this was worked out and what the other method gives. The rest is there for those who ask why
+  const use = x => `<button type="button" class="link" data-use="${x.star},${x.pada}">${useT(x)}</button>`, gives = `${t('gives_' + otherMethod())} <strong>${starPada(o.star, o.pada)}</strong>${o.rashi === b.rashi ? '' : `, ${rashiOf(o)}`}.`;
+  const how = alt ? `<div class="alt"><p>${t('birthGives')} <strong>${starPada(b.star, b.pada)}</strong>, ${rashiOf(b)}.</p><p>${t('altDo')}</p><details><summary>${t('why')}</summary><p>${t('altWhy')}</p><p>${t('line_' + E.getMethod())}. ${same ? '' : gives}</p>${warnHtml(b)}<p class="acts">${use(b)}${same ? '' : use(o)}</p></details></div>`
+    : same ? warnHtml(b) : `<details class="by"><summary>${t('line_' + E.getMethod())}${p ? t('fitS') : '.'} ${gives} <u>${t('why')}</u></summary><p>${t('bothWhy')}${o.rashi === b.rashi ? ' ' + t('sameR') : ''}</p>${warnHtml(b)}<p class="acts">${use(o)}</p></details>`;
   const D = b.dashas, cur = D.find(x => now >= x.s && now < x.e), sub = cur && cur.sub.find(x => now >= x.s && now < x.e);
   return `<h1 class="title">${t('titleJ')}</h1>${whoBar(false, !p)}
-    <div class="sum gap"><p>${q.name ? esc(q.name) + ', ' : ''}${dayLong(q.date)}, ${timeIn(b.t, q.city.tz)}, ${esc(cityName(q.city))}</p>${head}${same ? '' : `<p class="msg">${t('by_' + S.method)}</p>`}
-    ${warn.map(x => `<p class="warn">${x}</p>`).join('')}<p class="acts">${S.chart ? keepHtml() : used ? `<span class="ok">✓ ${t('using')}</span>` : ''}${p && !used && !alt ? `<span>${t('savedIs')} <strong>${starPada(p.star, p.pada)}</strong></span><button type="button" class="link" data-use="${b.star},${b.pada}">${useT(b)}</button>` : ''}<button type="button" class="link" data-edit>${t('editB')}</button>${p && p.birth && !S.chart ? `<button type="button" class="link" data-forget>${t('forget')}</button>` : ''}</p>${S.chart ? `<p class="msg">${t('saveWhy')}</p>` : ''}${two}</div>
+    <div class="sum gap"><p>${q.name ? esc(q.name) + ', ' : ''}${dayLong(q.date)}, ${timeIn(b.t, q.city.tz)}, ${esc(cityName(q.city))}</p>${head}${how}<p class="acts">${S.chart ? keepHtml() : used ? `<span class="ok">✓ ${t('using')}</span>` : ''}${p && !used && !alt ? `<span>${t('savedIs')} <strong>${starPada(p.star, p.pada)}</strong></span><button type="button" class="link" data-use="${b.star},${b.pada}">${useT(b)}</button>` : ''}<button type="button" class="link" data-edit>${t('editB')}</button>${p && p.birth && !S.chart ? `<button type="button" class="link" data-forget>${t('forget')}</button>` : ''}</p>${S.chart ? `<p class="msg">${t('saveWhy')}</p>` : ''}</div>
     ${readingHtml(rs, b, o)}${ugadiHtml(rs)}
     <section class="part"><h2 class="rule">${t('chakram')}</h2><div class="charts">${chakram(b, t('rashiC'), p => p.rashi)}</div><p class="msg">${alt ? t('fromB') + ' ' : ''}${t('chHow')}</p>
     <details class="noprint"><summary>${t('houseT')}</summary>${housesHtml(b)}</details>
@@ -1946,16 +1954,17 @@ function wireBirth(v) {
 }
 /** Stores birth details with a saved person, whose own name stays, or as a new person. False when there is no room for another. */
 function saveBirth(rec, p) {
-  const calc = b => E.birth(b.date, b.min, b.city), now = calc(rec), fits = c => p.star === c.star && (p.pada == null || p.pada === c.pada);
+  const calc = b => E.birth(b.date, b.min, b.city), fits = c => p.star === c.star && (p.pada == null || p.pada === c.pada);
   if (!p && S.people.length >= MOST) return false;
-  if (p) { if (fits(p.birth ? calc(p.birth) : now)) { p.star = now.star; p.pada = now.pada; } p.name = p.name || rec.name; p.birth = birthOf(rec); }   // a star the family gave is left alone
-  else { S.people.push(p = { star: now.star, pada: now.pada, name: rec.name, birth: birthOf(rec) }); }
+  if (p) { E.using(chartMethod(p.birth || rec, p), () => { if (fits(calc(p.birth || rec))) { const c = calc(rec); p.star = c.star; p.pada = c.pada; } }); p.name = p.name || rec.name; p.birth = birthOf(rec); }   // a star the family gave is left alone
+  else { const c = calc(rec); S.people.push(p = { star: c.star, pada: c.pada, name: rec.name, birth: birthOf(rec) }); }
   S.sel = S.people.indexOf(p); S.chart = S.how = null; save(); return true;
 }
 function showJathakam() {
   ++run; const out = $('#out'), p = S.chart ? S.chart.of : who()[0], q = S.chart || (p && p.birth && { ...p.birth, name: p.name, saved: true });
   if (q && S.how !== 'edit') {
-    out.innerHTML = chartHtml(q, p); const go = () => { $('#tr').innerHTML = $('#ts').value === '' ? '' : told(q, +$('#ts').value, $('#tp').value === '' ? null : +$('#tp').value); }; $('#ts').onchange = go; $('#tp').onchange = go; return;
+    const m = chartMethod(q, p); out.innerHTML = E.using(m, () => chartHtml(q, p)); if (m !== S.method) $('#basisNow').textContent = `${t('restBy')} ${t('name_' + S.method)}`;
+    const go = () => { $('#tr').innerHTML = $('#ts').value === '' ? '' : E.using(m, () => told(q, +$('#ts').value, $('#tp').value === '' ? null : +$('#tp').value)); }; $('#ts').onchange = go; $('#tp').onchange = go; return;
   }
   const v = q || { name: p ? p.name : '' }, R = p ? E.rashisOf(p) : [];
   out.innerHTML = `<h1 class="title">${t('titleJ')}</h1>${whoBar(false, !p)}${p && !q ? `<p class="padam sub">${starPada(p.star, p.pada)} · ${rashiName(p)}</p>${readingHtml(R)}${ugadiHtml(R)}<h2 class="rule gap">${t('chakram')}</h2>` : ''}<p class="lead">${t(p && !q ? 'needB' : 'chartNeeds')}</p>${birthForm(v)}`;
