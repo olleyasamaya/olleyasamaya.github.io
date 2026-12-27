@@ -71,7 +71,7 @@ main.wrap{padding-top:1rem;padding-bottom:2.5rem;min-height:70vh}
 .when{position:relative;text-align:center;line-height:1.35;font-size:1rem;font-weight:400;flex:1}.when strong{display:block;font-size:1.25rem}.when span{color:var(--soft);font-weight:400}label.when span{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .when input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer;margin:0}.when input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.when:focus-within{outline:3px solid var(--ink);border-radius:6px}
 .back{text-align:center}
-.guess{margin-top:.5rem;color:var(--soft)}.zone{margin-top:.75rem;font-weight:600}.goto{margin:0}#unN:empty{display:none}
+.guess{margin-top:.5rem;color:var(--soft)}.zone{margin-top:.75rem;font-weight:600}.goto{margin:0}.rule small{font-weight:400;font-size:1rem;color:var(--soft)}
 .festnow{margin-top:.875rem;padding:.5rem 1rem;background:var(--turmeric);color:var(--on);border-radius:8px;font-size:1.125rem}
 .cols{display:grid;gap:1.75rem 3rem;margin-top:1rem}.cols>*{min-width:0}.stack{display:grid;gap:1.5rem;align-content:start}.stack>*{min-width:0}.full{grid-column:1/-1}h2:focus{outline:0}
 .nowbox{padding:.875rem 1.125rem;border-radius:10px;background:color-mix(in srgb,var(--g1) 55%,var(--bg))}.nowbox h2{font-size:1.5rem}.nowbox .nextg{margin-top:.375rem}.nowbox.n4,.nowbox.n3{background:#14653a;color:#fff}.nowbox.n0{background:#a51c28;color:#fff}
@@ -156,7 +156,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
 .ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;background:var(--tint);border-radius:8px;padding:.875rem 1.125rem}.ask p{margin:0;flex:1 1 14rem}.ask strong{display:block}
 .whom{margin:0}
 .wa{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;margin:-.625rem;flex:none}.wa svg{width:1.625rem;height:1.625rem;fill:#1a9f55}.wa:hover svg{fill:var(--ink)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:1rem}.head .wa{margin-right:-.5rem}
+.stepper .wa{margin:0 -.5rem 0 -.75rem}
 </style>
 </head>
 <body>
@@ -1244,7 +1244,7 @@ const W = (() => {
       ama: ['New moon. A day for ancestors. Many avoid starting new work.', 'ಚಂದ್ರ ಕಾಣದ ದಿನ. ಹಿರಿಯರಿಗೆ ತರ್ಪಣ. ಅನೇಕರು ಹೊಸ ಕೆಲಸ ಆರಂಭಿಸುವುದಿಲ್ಲ.']
     },
     say: {
-      zoneT: (c, z) => [`All times are for ${c} (${z}).`, `ಎಲ್ಲ ಸಮಯಗಳು ${c} ಪ್ರಕಾರ (${z}).`], nowIn: c => [`Right now in ${c}`, `${c} ನಲ್ಲಿ ಈಗ`], timesFor: x => [`Times for ${x}`, `${x} ಸಮಯಗಳು`], useB: x => [`Use ${x} instead`, `ಬದಲಿಗೆ ${x} ಬಳಸಿ`], nearT: x => [`a place near ${x}`, `${x} ಹತ್ತಿರ`], inDays: n => [`in ${n} days`, `ಇನ್ನು ${n} ದಿನ`], ugT: (y, d) => [`${y} year, until ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ವರೆಗೆ`], ugNx: (y, d) => [`${y} year, from ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ರಿಂದ`],
+      zoneT: (c, z) => [`All times are for ${c} (${z}).`, `${c} ಸಮಯ (${z})`], nowIn: c => [`Right now in ${c}`, `${c} ನಲ್ಲಿ ಈಗ`], updP: n => [`Update ${n}`, `${n} ಹೆಸರಿನಲ್ಲಿ ಉಳಿಸಿ`], useFor: (n, s) => [`Change ${n}’s star to ${s}`, `${n} ನಕ್ಷತ್ರವನ್ನು ${s} ಎಂದು ಬದಲಿಸಿ`], timesFor: x => [`Times for ${x}`, `${x} ಸಮಯಗಳು`], nearT: x => [`a place near ${x}`, `${x} ಹತ್ತಿರ`], inDays: n => [`in ${n} days`, `ಇನ್ನು ${n} ದಿನ`], ugT: (y, d) => [`${y} year, until ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ವರೆಗೆ`], ugNx: (y, d) => [`${y} year, from ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ರಿಂದ`],
       fromR: n => [`house ${n} from your rashi`, `ರಾಶಿಯಿಂದ ${n}ನೇ ಮನೆ`], sumNext: (d, x) => [`From ${d}: ${x}`, `${d} ರಿಂದ: ${x}`], sumFrom: r => [`From Shani and Guru, for ${r} rashi`, `ಶನಿ, ಗುರು ಸ್ಥಾನಗಳ ಪ್ರಕಾರ, ${r} ರಾಶಿಗೆ`],
       ifRashi: r => [`If the rashi is ${r}`, `${r} ರಾಶಿಯಾದರೆ`],
       linked: x => [`Traditionally linked with ${x}.`, `ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ ಇವುಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಕಾಲ: ${x}.`], mahaT: p => [`${p} main period (mahadasha)`, `${p} ಮಹಾದಶೆ`], antarT: p => [`${p} sub-period (antardasha)`, `${p} ಅಂತರ್ದಶೆ`], begins: x => [`${x} begins`, `${x} ಆರಂಭ`], sadeTo: d => [`Sade Sati runs until ${d}.`, `ಸಾಡೇಸಾತಿ ${d} ವರೆಗೆ.`],
@@ -1304,14 +1304,14 @@ const W = (() => {
       pick: ['Pick a day', 'ಒಂದು ದಿನ ಆರಿಸಿ'], prev: ['Previous day', 'ಹಿಂದಿನ ದಿನ'], next: ['Next day', 'ಮುಂದಿನ ದಿನ'], backToday: ['Back to today', 'ಇಂದಿಗೆ ಹಿಂತಿರುಗಿ'], now: ['Right now', 'ಈಗ'],
       n4: ['A very good time', 'ತುಂಬಾ ಒಳ್ಳೆಯ ಸಮಯ'], n3: ['A good time', 'ಒಳ್ಳೆಯ ಸಮಯ'], n2: ['A fair time', 'ಪರವಾಗಿಲ್ಲ'], n1: ['An ordinary time', 'ಸಾಧಾರಣ ಸಮಯ'], n0: ['Avoid starting anything new', 'ಹೊಸ ಕೆಲಸ ಆರಂಭಿಸಬೇಡಿ'], nextGoodT: ['Next good time', 'ಮುಂದಿನ ಒಳ್ಳೆಯ ಸಮಯ'],
       tithiL: ['Tithi (lunar day)', 'ತಿಥಿ'], starL: ['Nakshatra (star)', 'ನಕ್ಷತ್ರ'], riseL: ['Sunrise', 'ಸೂರ್ಯೋದಯ'], setL: ['Sunset', 'ಸೂರ್ಯಾಸ್ತ'], until: ['until', 'ವರೆಗೆ'], then: ['then', 'ನಂತರ'], allDayL: ['all day', 'ಇಡೀ ದಿನ'],
-      goodLeft: ['Good times left today', 'ಇಂದು ಉಳಿದಿರುವ ಒಳ್ಳೆಯ ಸಮಯಗಳು'], fairTimes: ['Fair times', 'ಪರವಾಗಿಲ್ಲ ಎನ್ನುವ ಸಮಯಗಳು'], fairLeft: ['Fair times left today', 'ಇಂದು ಉಳಿದಿರುವ, ಪರವಾಗಿಲ್ಲ ಎನ್ನುವ ಸಮಯಗಳು'], goodTimes: ['Good times', 'ಒಳ್ಳೆಯ ಸಮಯಗಳು'], avoidT: ['Times to avoid', 'ಬಿಡಬೇಕಾದ ಸಮಯಗಳು'], none: ['No good time on this day.', 'ಈ ದಿನ ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ.'], noneToday: ['No good time left today.', 'ಇಂದು ಇನ್ನು ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ.'], ifMust: ["If it can't wait", 'ಅನಿವಾರ್ಯವಾದರೆ'],
+      goodLeft: ['Good times left today', 'ಇಂದು ಉಳಿದಿರುವ ಒಳ್ಳೆಯ ಸಮಯಗಳು'], fairTimes: ['Fair times', 'ಪರವಾಗಿಲ್ಲ ಎನ್ನುವ ಸಮಯಗಳು'], fairLeft: ['Fair times left today', 'ಇಂದು ಉಳಿದಿರುವ ಸಮಯಗಳು'], goodTimes: ['Good times', 'ಒಳ್ಳೆಯ ಸಮಯಗಳು'], avoidT: ['Times to avoid', 'ಬಿಡಬೇಕಾದ ಸಮಯಗಳು'], none: ['No good time on this day.', 'ಈ ದಿನ ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ.'], noneToday: ['No good time left today.', 'ಇಂದು ಇನ್ನು ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ.'], ifMust: ["If it can't wait", 'ಅನಿವಾರ್ಯವಾದರೆ'],
       g4: ['Very good', 'ತುಂಬಾ ಒಳ್ಳೆಯದು'], g3: ['Good', 'ಒಳ್ಳೆಯದು'], g2: ['Fair', 'ಪರವಾಗಿಲ್ಲ'], g1: ['Ordinary', 'ಸಾಧಾರಣ'], g0: ['Avoid', 'ಬೇಡ'], why: ['Why?', 'ಏಕೆ?'],
-      titleJ: ['Jataka (birth chart)', 'ಜಾತಕ'], titleF: ['Birth stars and family', 'ನಕ್ಷತ್ರಗಳು, ಕುಟುಂಬ'], noTimeN: ['Without a time we can find the star, but not the chart.', 'ಸಮಯ ಇಲ್ಲದೆ ನಕ್ಷತ್ರ ಹೇಳಬಹುದು, ಜಾತಕ ಚಕ್ರ ಅಲ್ಲ.'], ordN: ['Neither good nor bad', 'ಒಳ್ಳೆಯದೂ ಅಲ್ಲ, ಕೆಟ್ಟದ್ದೂ ಅಲ್ಲ'], fairL: ['Nothing better is left today. Fair is fine if you can’t wait.', 'ಇಂದು ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಸಮಯ ಉಳಿದಿಲ್ಲ. ಕಾಯಲು ಆಗದಿದ್ದರೆ ಇದು ಪರವಾಗಿಲ್ಲ.'], fairN: ['Nothing better on this day. Fair is fine if you can’t wait.', 'ಈ ದಿನ ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ. ಕಾಯಲು ಆಗದಿದ್ದರೆ ಇದು ಪರವಾಗಿಲ್ಲ.'], planT: ['Planning something?', 'ಏನಾದರೂ ಕೆಲಸ ಇದೆಯೇ?'], moreActs: ['More', 'ಇನ್ನಷ್ಟು'], findOther: ['See other days', 'ಬೇರೆ ದಿನಗಳನ್ನು ನೋಡಿ'], soon: ['Coming up', 'ಮುಂದೆ ಬರುವವು'], seeCal: ['All festivals and vratas', 'ಎಲ್ಲಾ ಹಬ್ಬಗಳು, ವ್ರತಗಳು'], fullP: ['Full panchanga', 'ಪೂರ್ಣ ಪಂಚಾಂಗ'],
+      titleJ: ['Jataka (birth chart)', 'ಜಾತಕ'], titleF: ['Birth stars and family', 'ನಕ್ಷತ್ರಗಳು, ಕುಟುಂಬ'], ordN: ['Neither good nor bad', 'ಒಳ್ಳೆಯದೂ ಅಲ್ಲ, ಕೆಟ್ಟದ್ದೂ ಅಲ್ಲ'], fairL: ['Nothing better is left today. Fair is fine if you can’t wait.', 'ಇಂದು ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಸಮಯ ಉಳಿದಿಲ್ಲ. ಕಾಯಲು ಆಗದಿದ್ದರೆ ಇದು ಪರವಾಗಿಲ್ಲ.'], fairN: ['Nothing better on this day. Fair is fine if you can’t wait.', 'ಈ ದಿನ ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಸಮಯ ಇಲ್ಲ. ಕಾಯಲು ಆಗದಿದ್ದರೆ ಇದು ಪರವಾಗಿಲ್ಲ.'], planT: ['Planning something?', 'ಏನಾದರೂ ಕೆಲಸ ಇದೆಯೇ?'], moreActs: ['More', 'ಇನ್ನಷ್ಟು'], findOther: ['See other days', 'ಬೇರೆ ದಿನಗಳನ್ನು ನೋಡಿ'], soon: ['Coming up', 'ಮುಂದೆ ಬರುವವು'], seeCal: ['All festivals and vratas', 'ಎಲ್ಲಾ ಹಬ್ಬಗಳು, ವ್ರತಗಳು'], fullP: ['Full panchanga', 'ಪೂರ್ಣ ಪಂಚಾಂಗ'],
       genT: ['These are general times.', 'ಇವು ಎಲ್ಲರಿಗೂ ಅನ್ವಯಿಸುವ ಸಾಮಾನ್ಯ ಸಮಯಗಳು.'], genP: ['Add your birth star to see the ones that suit you.', 'ನಿಮಗೆ ಹೊಂದುವ ಸಮಯಗಳಿಗಾಗಿ ನಿಮ್ಮ ಜನ್ಮ ನಕ್ಷತ್ರ ಕೊಡಿ.'], sendToday: ['Send today on WhatsApp', 'ಇಂದಿನ ಪಂಚಾಂಗ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ'], sendDay: ['Send this day on WhatsApp', 'ಈ ದಿನದ ಪಂಚಾಂಗ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ'], shareN: ['General times, not checked against a birth star.', 'ಇವು ಸಾಮಾನ್ಯ ಸಮಯಗಳು, ಜನ್ಮ ನಕ್ಷತ್ರಕ್ಕೆ ಹೋಲಿಸಿ ನೋಡಿಲ್ಲ.'], addStar: ['Add your star', 'ನಕ್ಷತ್ರ ಸೇರಿಸಿ'], forStar: ['How the day suits your star', 'ನಿಮ್ಮ ನಕ್ಷತ್ರಕ್ಕೆ ಈ ದಿನ ಹೇಗಿದೆ'], pyes: ['Good', 'ಒಳ್ಳೆಯದು'], pweak: ['Mixed', 'ಮಧ್ಯಮ'], pno: ['Take care', 'ಜಾಗ್ರತೆ'], ok: ['good', 'ಇದೆ'], low: ['weak', 'ಕಡಿಮೆ'], tara: ['Tarabala (star match)', 'ತಾರಾಬಲ'], chandra: ['Chandrabala (Moon position)', 'ಚಂದ್ರಬಲ'],
       year: ['Year', 'ಸಂವತ್ಸರ'], month: ['Month', 'ಮಾಸ'], adhika: ['Adhika', 'ಅಧಿಕ'], tithi: ['Tithi', 'ತಿಥಿ'], star: ['Nakshatra', 'ನಕ್ಷತ್ರ'], yoga: ['Yoga', 'ಯೋಗ'], karana: ['Karana', 'ಕರಣ'], moon: ["Moon's rashi", 'ಚಂದ್ರ ಇರುವ ರಾಶಿ'], moonNow: ["Today's rashi (Moon)", 'ಇಂದಿನ ರಾಶಿ (ಚಂದ್ರ)'], or: ['or', 'ಅಥವಾ'], amrita: ['Amrita Ghalige', 'ಅಮೃತ ಘಳಿಗೆ'], abhijit: ['Abhijit', 'ಅಭಿಜಿತ್'], shukla: ['Shukla', 'ಶುಕ್ಲ'], krishna: ['Krishna', 'ಕೃಷ್ಣ'], days: ['Days', 'ವಾರಗಳು'], lagna: ['Lagna', 'ಲಗ್ನ'],
       noSun: ['The sun does not rise or set normally here on this date, so the panchanga day cannot be worked out.', 'ಈ ದಿನ ಇಲ್ಲಿ ಸೂರ್ಯೋದಯ ಅಥವಾ ಸೂರ್ಯಾಸ್ತ ಸಾಮಾನ್ಯವಾಗಿ ಆಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪಂಚಾಂಗ ಲೆಕ್ಕ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ.'],
       // find a good time
-      findT: ['Find a good time', 'ಒಳ್ಳೆಯ ಸಮಯ ನೋಡಿ'], what: ['What do you want to do?', 'ಯಾವ ಕೆಲಸ ಮಾಡಬೇಕು?'], when: ['When?', 'ಯಾವಾಗ?'], w7: ['In the next week', 'ಮುಂದಿನ ವಾರದಲ್ಲಿ'], w30: ['In the next month', 'ಮುಂದಿನ ತಿಂಗಳಲ್ಲಿ'], w90: ['In the next 3 months', 'ಮುಂದಿನ 3 ತಿಂಗಳಲ್ಲಿ'], w180: ['In the next 6 months', 'ಮುಂದಿನ 6 ತಿಂಗಳಲ್ಲಿ'], wPick: ['Choose dates or a deadline', 'ದಿನಾಂಕ / ಕೊನೆಯ ದಿನ ಆರಿಸಿ'], from: ['From', 'ಇಂದ'], to: ['Last day', 'ಕೊನೆಯ ದಿನ'],
+      findT: ['Find a good time', 'ಒಳ್ಳೆಯ ಸಮಯ ನೋಡಿ'], what: ['What do you want to do?', 'ಯಾವ ಕೆಲಸ ಮಾಡಲಿದ್ದೀರಿ?'], when: ['When?', 'ಯಾವಾಗ?'], w7: ['In the next week', 'ಮುಂದಿನ ವಾರದಲ್ಲಿ'], w14: ['In the next 2 weeks', 'ಮುಂದಿನ 2 ವಾರಗಳಲ್ಲಿ'], w30: ['In the next month', 'ಮುಂದಿನ ತಿಂಗಳಲ್ಲಿ'], w90: ['In the next 3 months', 'ಮುಂದಿನ 3 ತಿಂಗಳಲ್ಲಿ'], w180: ['In the next 6 months', 'ಮುಂದಿನ 6 ತಿಂಗಳಲ್ಲಿ'], wPick: ['Choose dates', 'ದಿನಾಂಕ ಆರಿಸಿ'], from: ['First day', 'ಮೊದಲ ದಿನ'], to: ['Last day', 'ಕೊನೆಯ ದಿನ'],
       dir: ['Which direction?', 'ಯಾವ ದಿಕ್ಕಿಗೆ?'], anyDir: ['Any direction', 'ಯಾವ ದಿಕ್ಕಾದರೂ'], change: ['Change', 'ಬದಲಿಸಿ'], noStarF: ['Not checked against a birth star yet.', 'ಜನ್ಮ ನಕ್ಷತ್ರ ಇನ್ನೂ ಕೊಟ್ಟಿಲ್ಲ.'], limits: ['Only some days or hours', 'ಕೆಲವು ದಿನಗಳು / ಗಂಟೆಗಳು ಮಾತ್ರ'],
       anyDay: ['Any day', 'ಯಾವ ದಿನವಾದರೂ'], weekend: ['Weekends', 'ಶನಿ, ಭಾನು'], weekdays: ['Weekdays', 'ಸೋಮ–ಶುಕ್ರ'], earliest: ['Not before', 'ಇದಕ್ಕಿಂತ ಮೊದಲು ಬೇಡ'], latest: ['Not after', 'ಇದರ ನಂತರ ಬೇಡ'], sunrise: ['Sunrise', 'ಸೂರ್ಯೋದಯ'],
       searching: ['Checking', 'ನೋಡುತ್ತಿದೆ'], results: ['Best time', 'ಅತ್ಯುತ್ತಮ ಸಮಯ'], others: ['Other times, by date', 'ಇನ್ನಷ್ಟು ಸಮಯಗಳು, ದಿನಾಂಕದ ಪ್ರಕಾರ'], marriage: ['Marriage', 'ಮದುವೆ'], marryT: ['Ask your purohit for a marriage muhurta', 'ಮದುವೆ ಮುಹೂರ್ತಕ್ಕೆ ಪುರೋಹಿತರನ್ನು ಕೇಳಿ'], marryP: ['It depends on both jatakas, the lagna and the customs of both families, so this site does not work it out. You can print a jataka for each person and take both along.', 'ಇದು ಇಬ್ಬರ ಜಾತಕ, ಲಗ್ನ, ಎರಡೂ ಕುಟುಂಬಗಳ ಸಂಪ್ರದಾಯವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಆದ್ದರಿಂದ ಈ ಸೈಟ್ ಲೆಕ್ಕ ಹಾಕುವುದಿಲ್ಲ. ಇಬ್ಬರ ಜಾತಕ ಪ್ರಿಂಟ್ ಮಾಡಿ ತೆಗೆದುಕೊಂಡು ಹೋಗಬಹುದು.'], marryB: ['Make a jataka to print', 'ಪ್ರಿಂಟ್ ಮಾಡಲು ಜಾತಕ ನೋಡಿ'], more: ['Show more', 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ'], noRes: ['Nothing suitable in these dates.', 'ಈ ದಿನಗಳಲ್ಲಿ ಹೊಂದುವ ಸಮಯ ಇಲ್ಲ.'], widen: ['Try a longer period, more days or wider hours.', 'ಅವಧಿ, ದಿನಗಳು ಅಥವಾ ಗಂಟೆಗಳನ್ನು ಹೆಚ್ಚಿಸಿ ನೋಡಿ.'], nearest: ['The closest are below. Press Why? to see what does not suit.', 'ಹತ್ತಿರದವು ಕೆಳಗಿವೆ. ಯಾವುದು ಹೊಂದುವುದಿಲ್ಲ ಎಂದು "ಏಕೆ?" ಒತ್ತಿ ನೋಡಿ.'], badRange: ['The last day must be after the first, within one year.', 'ಕೊನೆಯ ದಿನ ಮೊದಲ ದಿನದ ನಂತರ, ಒಂದು ವರ್ಷದ ಒಳಗೆ ಇರಬೇಕು.'],
@@ -1327,14 +1327,14 @@ const W = (() => {
       starIntro: ['Save each person once. Then tap a name on any page to see their good times.', 'ಪ್ರತಿಯೊಬ್ಬರನ್ನೂ ಒಮ್ಮೆ ಉಳಿಸಿ. ನಂತರ ಯಾವುದೇ ಪುಟದಲ್ಲಿ ಹೆಸರು ಒತ್ತಿದರೆ ಅವರ ಒಳ್ಳೆಯ ಸಮಯ ಕಾಣುತ್ತದೆ.'], savedS: ['Saved people', 'ಉಳಿಸಿದವರು'], addP: ['Add another person', 'ಇನ್ನೊಬ್ಬರನ್ನು ಸೇರಿಸಿ'], full: ['Twelve people is the most. Remove one to add another.', 'ಹನ್ನೆರಡು ಜನರನ್ನು ಮಾತ್ರ ಸೇರಿಸಬಹುದು. ಒಬ್ಬರನ್ನು ತೆಗೆದು ಇನ್ನೊಬ್ಬರನ್ನು ಸೇರಿಸಿ.'], iKnow: ['I know the star', 'ನಕ್ಷತ್ರ ಗೊತ್ತು'], iBirth: ['Find it from birth details', 'ಹುಟ್ಟಿದ ವಿವರಗಳಿಂದ ನೋಡಿ'],
       starQ: ['Birth star', 'ಜನ್ಮ ನಕ್ಷತ್ರ'], padam: ['Pada', 'ಪಾದ'], unsure: ['Not sure', 'ಗೊತ್ತಿಲ್ಲ'], choose: ['Choose a star', 'ನಕ್ಷತ್ರ ಆರಿಸಿ'], nameOpt: ['Name (optional)', 'ಹೆಸರು (ಬೇಕಿದ್ದರೆ)'], nameTell: ['Name or nickname, to tell them apart', 'ಹೆಸರು ಅಥವಾ ಅಡ್ಡಹೆಸರು, ಗುರುತಿಸಲು'], saveS: ['Save', 'ಉಳಿಸಿ'], savedMsg: ['Saved.', 'ಉಳಿಸಲಾಗಿದೆ.'], goToday: ['See today', 'ಇಂದು ನೋಡಿ'], goFind: ['Find a good time', 'ಒಳ್ಳೆಯ ಸಮಯ ನೋಡಿ'], rem: ['Remove', 'ತೆಗೆಯಿರಿ'],
       dob: ['Date of birth', 'ಹುಟ್ಟಿದ ದಿನಾಂಕ'], tob: ['Time of birth', 'ಹುಟ್ಟಿದ ಸಮಯ'], noTime: ["I don't know the time", 'ಸಮಯ ಗೊತ್ತಿಲ್ಲ'], pob: ['Place of birth', 'ಹುಟ್ಟಿದ ಊರು'], calc: ['Find the star', 'ನಕ್ಷತ್ರ ತೋರಿಸಿ'], fill: ['Enter the date, the time and the place of birth.', 'ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ, ಊರು ಕೊಡಿ.'], twoStars: ['Without the time, the star could be any of these. Choose the one your family uses.', 'ಸಮಯ ಇಲ್ಲದೆ ನಕ್ಷತ್ರ ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಆಗಿರಬಹುದು. ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಬಳಸುವುದನ್ನು ಆರಿಸಿ.'], use: ['Use this star', 'ಈ ನಕ್ಷತ್ರ ಬಳಸಿ'],
-      chartNeeds: ['The chart needs your date, time and place of birth. A star alone is not enough.', 'ಜಾತಕ ಕುಂಡಲಿಗೆ ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ, ಊರು ಬೇಕು. ನಕ್ಷತ್ರ ಒಂದೇ ಸಾಲದು.'],
+      chartNeeds: ['The chart needs the date, time and place of birth. Without a time, we can only find the star.', 'ಜಾತಕ ಕುಂಡಲಿಗೆ ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ, ಊರು ಬೇಕು. ಸಮಯ ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ನಕ್ಷತ್ರ ಮಾತ್ರ ಹೇಳಬಹುದು.'],
       priv2: ['Worked out on your device and never sent anywhere.', 'ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಲೆಕ್ಕವಾಗುತ್ತದೆ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.'],
       using: ['Good times are checked against this star', 'ಒಳ್ಳೆಯ ಸಮಯಗಳನ್ನು ಈ ನಕ್ಷತ್ರಕ್ಕೆ ಹೋಲಿಸುತ್ತಿದ್ದೇವೆ'], editB: ['Change birth details', 'ಹುಟ್ಟಿದ ವಿವರ ಬದಲಿಸಿ'], rashi: ['Rashi', 'ರಾಶಿ'], letters: ['Naming letters', 'ಹೆಸರಿನ ಅಕ್ಷರಗಳು'], tithiB: ['Born on', 'ಹುಟ್ಟಿದ ತಿಥಿ'], nextB: ['Next birthday by tithi', 'ತಿಥಿ ಪ್ರಕಾರ ಮುಂದಿನ ಹುಟ್ಟುಹಬ್ಬ'],
       toldT: ['Were you told a different star?', 'ನಿಮಗೆ ಬೇರೆ ನಕ್ಷತ್ರ ಹೇಳಿದ್ದಾರೆಯೇ?'], toldP: ['Choose the star you were told. This shows when it ran and what could explain the difference.', 'ನಿಮಗೆ ಹೇಳಿದ ನಕ್ಷತ್ರ ಆರಿಸಿ. ಅದು ಯಾವಾಗ ಇತ್ತು, ವ್ಯತ್ಯಾಸ ಏಕೆ ಬಂದಿರಬಹುದು ಎಂದು ತೋರಿಸುತ್ತೇವೆ.'], useTold: ['Use the star I was told', 'ನನಗೆ ಹೇಳಿದ ನಕ್ಷತ್ರವನ್ನೇ ಬಳಸಿ'], toldN: ['For pujas and family ceremonies, people normally keep the star the family has always used.', 'ಪೂಜೆ, ಮನೆಯ ಕಾರ್ಯಗಳಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಮೊದಲಿನಿಂದ ಮನೆಯಲ್ಲಿ ಬಳಸುವ ನಕ್ಷತ್ರವನ್ನೇ ಬಳಸುತ್ತಾರೆ.'], hrs: ['h', 'ಗಂ.'], mins: ['min', 'ನಿ.'],
       // family
       whoL: ['Whose times to show', 'ಯಾರ ಸಮಯ'], genN: ['General', 'ಎಲ್ಲರಿಗೂ'], addN: ['Add', 'ಸೇರಿಸಿ'], hasB: ['Birth details saved', 'ಹುಟ್ಟಿದ ವಿವರಗಳಿವೆ'], cancel: ['Cancel', 'ಬೇಡ'], savedIs: ['Saved star:', 'ಉಳಿಸಿದ ನಕ್ಷತ್ರ:'], yourStar: ['the star you saved', 'ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರ'], birthGives: ['The birth details give a different star:', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ ನಕ್ಷತ್ರ ಬೇರೆ:'], altWhy: ['Everything here follows the star you saved, except the dasha, the chart and the birthday, which follow the birth details.', 'ದಶೆ, ಜಾತಕ ಚಕ್ರ, ಹುಟ್ಟುಹಬ್ಬ ಮಾತ್ರ ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ಉಳಿದೆಲ್ಲವೂ ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ.'], fromB: ['From the birth details, not the star you saved.', 'ಹುಟ್ಟಿದ ವಿವರಗಳ ಪ್ರಕಾರ. ನೀವು ಉಳಿಸಿದ ನಕ್ಷತ್ರಕ್ಕೆ ಅಲ್ಲ.'], copyT: ['Keep a copy', 'ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ'], copyP: ['Everyone here is saved only in this browser. Clearing its data or changing phones removes them. A copy is a small file you keep. It includes names and any birth details.', 'ಇಲ್ಲಿನ ವಿವರಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ. ಅದರ ಡೇಟಾ ಅಳಿಸಿದರೆ ಅಥವಾ ಫೋನ್ ಬದಲಿಸಿದರೆ ಹೋಗುತ್ತವೆ. ಪ್ರತಿ ಎಂದರೆ ನೀವು ಇಟ್ಟುಕೊಳ್ಳುವ ಚಿಕ್ಕ ಫೈಲ್. ಅದರಲ್ಲಿ ಹೆಸರುಗಳು, ಹುಟ್ಟಿದ ವಿವರಗಳು ಇರುತ್ತವೆ.'], saveC: ['Save a copy', 'ಪ್ರತಿ ಉಳಿಸಿ'], restC: ['Restore from a copy', 'ಪ್ರತಿಯಿಂದ ಮರಳಿ ತನ್ನಿ'], badFile: ['This file is not a copy from this site.', 'ಇದು ಈ ಸೈಟ್‌ನ ಪ್ರತಿ ಅಲ್ಲ.'],
       // my jathakam
-      saveJ: ['Save this jataka', 'ಈ ಜಾತಕ ಉಳಿಸಿ'],
+      saveNew: ['Save as a new person', 'ಹೊಸ ವ್ಯಕ್ತಿಯಾಗಿ ಉಳಿಸಿ'], saveJ: ['Save this jataka', 'ಈ ಜಾತಕ ಉಳಿಸಿ'],
       saveWhy: ['Not saved yet. If you save it, it stays only on this device.', 'ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ. ಉಳಿಸಿದರೆ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ.'],
       saveCh: ['Save changes', 'ಬದಲಾವಣೆ ಉಳಿಸಿ'],
       sumG: ['A good time', 'ಒಳ್ಳೆಯ ಕಾಲ'],
@@ -1342,7 +1342,7 @@ const W = (() => {
       sumM: ['Mixed', 'ಮಿಶ್ರ ಕಾಲ'],
       sumS: ['Mixed, with some care', 'ಮಿಶ್ರ, ಸ್ವಲ್ಪ ಎಚ್ಚರ ಬೇಕು'],
       sumC: ['A time to take care', 'ಎಚ್ಚರದಿಂದ ಇರಬೇಕಾದ ಕಾಲ'],
-      nowH: ['Now', 'ಈಗ'], aheadT: ['Dates ahead', 'ಮುಂದಿನ ದಿನಾಂಕಗಳು'], tagG: ['Traditionally good', 'ಒಳ್ಳೆಯ ಕಾಲ'], tagM: ['Mixed', 'ಮಿಶ್ರ ಕಾಲ'], tagC: ['Take care', 'ಎಚ್ಚರದ ಕಾಲ'], genM: ['General traditional meanings, not a prediction. A purohit looks at the whole chart.', 'ಇವು ಸಂಪ್ರದಾಯದಲ್ಲಿ ಹೇಳುವ ಸಾಮಾನ್ಯ ಅರ್ಥಗಳು, ಭವಿಷ್ಯವಲ್ಲ. ಪುರೋಹಿತರು ಪೂರ್ಣ ಜಾತಕ ನೋಡಿ ಹೇಳುತ್ತಾರೆ.'], srcT: ['Where do these meanings come from?', 'ಈ ಅರ್ಥಗಳು ಎಲ್ಲಿಂದ ಬಂದವು?'], srcP: ['Shani and Guru come from Phaladeepika (chapter 26) and Brihat Samhita (chapter 104). Houses and dashas come mainly from Phaladeepika and Brihat Parashara Hora Shastra. We compared the lines with the pages of present-day astrologers, and marked a house “Mixed” where they disagree with the books. The line at the top only adds up the two labels; the books have no such total. We chose gentle words: the old books also speak of illness and loss, and say the result depends on the whole chart.', 'ಶನಿ, ಗುರು ಫಲಗಳು ಫಲದೀಪಿಕಾ (ಅಧ್ಯಾಯ 26), ಬೃಹತ್ ಸಂಹಿತಾ (ಅಧ್ಯಾಯ 104) ಗ್ರಂಥಗಳಿಂದ. ಮನೆಗಳು, ದಶೆಗಳ ಅರ್ಥ ಮುಖ್ಯವಾಗಿ ಫಲದೀಪಿಕಾ, ಬೃಹತ್ ಪರಾಶರ ಹೋರಾ ಶಾಸ್ತ್ರದಿಂದ. ಇವನ್ನು ಇಂದಿನ ಜ್ಯೋತಿಷಿಗಳ ಪುಟಗಳೊಂದಿಗೆ ಹೋಲಿಸಿದ್ದೇವೆ. ಗ್ರಂಥಗಳಿಗಿಂತ ಅವರು ಭಿನ್ನವಾಗಿ ಹೇಳಿದಲ್ಲಿ “ಮಿಶ್ರ ಕಾಲ” ಎಂದು ತೋರಿಸಿದ್ದೇವೆ. ಮೇಲಿನ ಒಟ್ಟು ಫಲ ಈ ಎರಡು ಗುರುತುಗಳ ಮೊತ್ತ ಮಾತ್ರ, ಗ್ರಂಥಗಳಲ್ಲಿ ಅಂಥ ಮೊತ್ತ ಇಲ್ಲ. ಮೃದುವಾದ ಮಾತು ಬಳಸಿದ್ದೇವೆ: ಹಳೆಯ ಗ್ರಂಥಗಳು ಅನಾರೋಗ್ಯ, ನಷ್ಟದ ಬಗ್ಗೆಯೂ ಹೇಳುತ್ತವೆ, ಫಲ ಪೂರ್ಣ ಜಾತಕವನ್ನು ಅವಲಂಬಿಸಿದೆ ಎನ್ನುತ್ತವೆ.'], easyD: ['Traditionally days to go easy. Put off big starts if you can.', 'ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ ನಿಧಾನವಾಗಿರಬೇಕಾದ ದಿನಗಳು. ಸಾಧ್ಯವಾದರೆ ದೊಡ್ಡ ಕೆಲಸ ಆರಂಭಿಸಬೇಡಿ.'], chHow: ['Each box is a rashi and each short name is a planet. The shaded box is your lagna, the 1st house. Count the others clockwise from it.', 'ಪ್ರತಿ ಮನೆ ಒಂದು ರಾಶಿ, ಅದರೊಳಗಿನ ಅಕ್ಷರಗಳು ಗ್ರಹಗಳು. ಬಣ್ಣವಿರುವ ಮನೆ ನಿಮ್ಮ ಲಗ್ನ, ಅದೇ 1ನೇ ಮನೆ. ಅಲ್ಲಿಂದ ಗಡಿಯಾರದ ದಿಕ್ಕಿನಲ್ಲಿ ಎಣಿಸಿ.'], houseT: ['What does each house stand for?', 'ಯಾವ ಮನೆ ಯಾವುದಕ್ಕೆ?'], allP: ['All dashas and Shani periods, with dates', 'ಎಲ್ಲ ದಶೆ, ಶನಿ ಕಾಲಗಳು, ದಿನಾಂಕಗಳೊಂದಿಗೆ'], needB: ['Dashas and the chakra need the date, time and place of birth.', 'ದಶೆ, ಜಾತಕ ಕುಂಡಲಿ ನೋಡಲು ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ, ಊರು ಬೇಕು.'],
+      nowH: ['Now', 'ಈಗ'], aheadT: ['Dates ahead', 'ಮುಂದಿನ ದಿನಾಂಕಗಳು'], tagG: ['Traditionally good', 'ಒಳ್ಳೆಯ ಕಾಲ'], tagM: ['Mixed', 'ಮಿಶ್ರ ಕಾಲ'], tagC: ['Take care', 'ಎಚ್ಚರದ ಕಾಲ'], genM: ['General traditional meanings, not a prediction. A purohit looks at the whole chart.', 'ಇವು ಸಂಪ್ರದಾಯದಲ್ಲಿ ಹೇಳುವ ಸಾಮಾನ್ಯ ಅರ್ಥಗಳು, ಭವಿಷ್ಯವಲ್ಲ. ಪುರೋಹಿತರು ಪೂರ್ಣ ಜಾತಕ ನೋಡಿ ಹೇಳುತ್ತಾರೆ.'], srcT: ['Where do these meanings come from?', 'ಈ ಅರ್ಥಗಳು ಎಲ್ಲಿಂದ ಬಂದವು?'], srcP: ['Shani and Guru come from Phaladeepika (chapter 26) and Brihat Samhita (chapter 104). Houses and dashas come mainly from Phaladeepika and Brihat Parashara Hora Shastra. We compared the lines with the pages of present-day astrologers, and marked a house “Mixed” where they disagree with the books. The line at the top only adds up the two labels; the books have no such total. We chose gentle words: the old books also speak of illness and loss, and say the result depends on the whole chart.', 'ಶನಿ, ಗುರು ಫಲಗಳು ಫಲದೀಪಿಕಾ (ಅಧ್ಯಾಯ 26), ಬೃಹತ್ ಸಂಹಿತಾ (ಅಧ್ಯಾಯ 104) ಗ್ರಂಥಗಳಿಂದ. ಮನೆಗಳು, ದಶೆಗಳ ಅರ್ಥ ಮುಖ್ಯವಾಗಿ ಫಲದೀಪಿಕಾ, ಬೃಹತ್ ಪರಾಶರ ಹೋರಾ ಶಾಸ್ತ್ರದಿಂದ. ಇವನ್ನು ಇಂದಿನ ಜ್ಯೋತಿಷಿಗಳ ಪುಟಗಳೊಂದಿಗೆ ಹೋಲಿಸಿದ್ದೇವೆ. ಗ್ರಂಥಗಳಿಗಿಂತ ಅವರು ಭಿನ್ನವಾಗಿ ಹೇಳಿದಲ್ಲಿ “ಮಿಶ್ರ ಕಾಲ” ಎಂದು ತೋರಿಸಿದ್ದೇವೆ. ಮೇಲಿನ ಒಟ್ಟು ಫಲ ಈ ಎರಡು ಗುರುತುಗಳ ಮೊತ್ತ ಮಾತ್ರ, ಗ್ರಂಥಗಳಲ್ಲಿ ಅಂಥ ಮೊತ್ತ ಇಲ್ಲ. ಮೃದುವಾದ ಮಾತು ಬಳಸಿದ್ದೇವೆ: ಹಳೆಯ ಗ್ರಂಥಗಳು ಅನಾರೋಗ್ಯ, ನಷ್ಟದ ಬಗ್ಗೆಯೂ ಹೇಳುತ್ತವೆ, ಫಲ ಪೂರ್ಣ ಜಾತಕವನ್ನು ಅವಲಂಬಿಸಿದೆ ಎನ್ನುತ್ತವೆ.'], easyD: ['Traditionally days to go easy. Put off big starts if you can.', 'ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ ನಿಧಾನವಾಗಿರಬೇಕಾದ ದಿನಗಳು. ಸಾಧ್ಯವಾದರೆ ದೊಡ್ಡ ಕೆಲಸ ಆರಂಭಿಸಬೇಡಿ.'], chHow: ['Each box is a rashi and each short name is a planet. The shaded box is your lagna, the 1st house. Count the others clockwise from it.', 'ಪ್ರತಿ ಮನೆ ಒಂದು ರಾಶಿ, ಅದರೊಳಗಿನ ಅಕ್ಷರಗಳು ಗ್ರಹಗಳು. ಬಣ್ಣವಿರುವ ಮನೆ ನಿಮ್ಮ ಲಗ್ನ, ಅದೇ 1ನೇ ಮನೆ. ಅಲ್ಲಿಂದ ಗಡಿಯಾರದ ದಿಕ್ಕಿನಲ್ಲಿ ಎಣಿಸಿ.'], houseT: ['What does each house stand for?', 'ಯಾವ ಮನೆ ಯಾವುದಕ್ಕೆ?'], allP: ['All dashas and Shani periods, with dates', 'ಎಲ್ಲ ದಶೆ, ಶನಿ ಕಾಲಗಳು, ದಿನಾಂಕಗಳೊಂದಿಗೆ'], needB: ['Dashas and the chart need the date, time and place of birth. Without a time, we can only find the star.', 'ದಶೆ, ಜಾತಕ ಕುಂಡಲಿಗೆ ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಸಮಯ, ಊರು ಬೇಕು. ಸಮಯ ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ನಕ್ಷತ್ರ ಮಾತ್ರ ಹೇಳಬಹುದು.'],
       navJ: ['Jataka', 'ಜಾತಕ'], forget: ['Forget these details', 'ಈ ವಿವರಗಳನ್ನು ತೆಗೆಯಿರಿ'], maha: ['Main period (mahadasha)', 'ಮಹಾದಶೆ'], antar: ['Sub-period (antardasha)', 'ಅಂತರ್ದಶೆ'], dashaN: ['These dates can move by months between the two methods, and by days or weeks if the birth time is a few minutes out.', 'ಪದ್ಧತಿಗೆ ತಕ್ಕಂತೆ ಈ ದಿನಾಂಕಗಳು ಕೆಲವು ತಿಂಗಳು ಬದಲಾಗಬಹುದು. ಹುಟ್ಟಿದ ಸಮಯ ಕೆಲವು ನಿಮಿಷ ವ್ಯತ್ಯಾಸವಾದರೂ ದಿನಗಳು ಅಥವಾ ವಾರಗಳು ಬದಲಾಗಬಹುದು.'], gochT: ['Shani and Guru now', 'ಈಗ ಶನಿ, ಗುರು'], sadeS: ['Sade Sati', 'ಸಾಡೇಸಾತಿ ಶನಿ'], ashtaS: ['Ashtama Shani', 'ಅಷ್ಟಮ ಶನಿ'], ardhaS: ['Ardhashtama Shani', 'ಅರ್ಧಾಷ್ಟಮ ಶನಿ'], guruB: ['Guru bala', 'ಗುರು ಬಲ'], gochN: ['Counted from the birth rashi. Sade Sati: Shani in the 12th, 1st or 2nd. Ashtama: the 8th. Ardhashtama: the 4th. Guru bala: Guru in the 2nd, 5th, 7th, 9th or 11th. These are only dates. A purohit looks at the whole chart before saying what they mean for you.', 'ಜನ್ಮ ರಾಶಿಯಿಂದ ಲೆಕ್ಕ. ಸಾಡೇಸಾತಿ: ಶನಿ 12, 1, 2ನೇ ಮನೆಯಲ್ಲಿ. ಅಷ್ಟಮ ಶನಿ: 8. ಅರ್ಧಾಷ್ಟಮ ಶನಿ: 4. ಗುರು ಬಲ: ಗುರು 2, 5, 7, 9, 11ನೇ ಮನೆಯಲ್ಲಿ. ಇವು ದಿನಾಂಕಗಳು ಮಾತ್ರ. ನಿಮಗೆ ಇವುಗಳ ಅರ್ಥವೇನೆಂದು ಪುರೋಹಿತರು ಪೂರ್ಣ ಜಾತಕ ನೋಡಿ ಹೇಳುತ್ತಾರೆ.'], meanT: ['What do these words mean?', 'ಈ ಪದಗಳ ಅರ್ಥವೇನು?'], mean_star: ['The star the Moon was in when you were born. Pujas and good times are based on it.', 'ನೀವು ಹುಟ್ಟಿದಾಗ ಚಂದ್ರ ಇದ್ದ ನಕ್ಷತ್ರ. ಪೂಜೆಗಳಿಗೆ, ಒಳ್ಳೆಯ ಸಮಯಕ್ಕೆ ಇದನ್ನೇ ಬಳಸುತ್ತಾರೆ.'], mean_rashi: ['The rashi, one of twelve, that the Moon was in. In the square it is the box with the Moon.', 'ಹನ್ನೆರಡು ರಾಶಿಗಳಲ್ಲಿ ಚಂದ್ರ ಇದ್ದ ರಾಶಿ. ಕುಂಡಲಿಯಲ್ಲಿ ಚಂದ್ರ ಇರುವ ಮನೆ.'], mean_lagna: ['The rashi rising in the east when you were born. It changes about every two hours, so it needs the right birth time. It is the shaded box.', 'ನೀವು ಹುಟ್ಟಿದಾಗ ಪೂರ್ವದಲ್ಲಿ ಉದಯಿಸುತ್ತಿದ್ದ ರಾಶಿ. ಸುಮಾರು ಎರಡು ಗಂಟೆಗೊಮ್ಮೆ ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಸರಿಯಾದ ಸಮಯ ಬೇಕು. ಕುಂಡಲಿಯಲ್ಲಿ ಬಣ್ಣ ಇರುವ ಮನೆ.'], mean_dasha: ['A cycle of 120 years shared between nine planets. Your birth star decides where it starts.', 'ಒಂಬತ್ತು ಗ್ರಹಗಳು ಹಂಚಿಕೊಳ್ಳುವ 120 ವರ್ಷಗಳ ಚಕ್ರ. ಎಲ್ಲಿ ಶುರುವಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಜನ್ಮ ನಕ್ಷತ್ರ ನಿರ್ಧರಿಸುತ್ತದೆ.'], takeT: ['Take it to your purohit', 'ಪುರೋಹಿತರಿಗೆ ತೋರಿಸಲು'], print: ['Print or save as PDF', 'ಪ್ರಿಂಟ್ ಅಥವಾ PDF'], takeN: ['The printout also has the planet positions and navamsa. Both include the birth details, so send them only to someone you trust.', 'ಮುದ್ರಣದಲ್ಲಿ ಗ್ರಹ ಸ್ಥಿತಿ, ನವಾಂಶವೂ ಇರುತ್ತದೆ. ಎರಡರಲ್ಲೂ ಹುಟ್ಟಿದ ವಿವರಗಳು ಇರುತ್ತವೆ. ನಂಬಿಕೆಯವರಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸಿ.'],
       nameT: ['Name letters and birthday', 'ಹೆಸರಿನ ಅಕ್ಷರ, ಹುಟ್ಟುಹಬ್ಬ'], notNow: ['Not now', 'ಈಗ ಇಲ್ಲ'], showJ: ['Show the jataka', 'ಜಾತಕ ತೋರಿಸಿ'],
       born: ['At birth', 'ಹುಟ್ಟಿದಾಗ'], lord: ['Ruling planet', 'ನಕ್ಷತ್ರಾಧಿಪತಿ'], deity: ['Deity', 'ಅಧಿದೇವತೆ'], vara: ['Day', 'ವಾರ'], chakram: ['Jataka kundali', 'ಜಾತಕ ಕುಂಡಲಿ'], rashiC: ['Rashi', 'ರಾಶಿ'], navC: ['Navamsha', 'ನವಾಂಶ'], planetT: ['Planet positions', 'ಗ್ರಹ ಸ್ಥಿತಿಗಳು'], planet: ['Planet', 'ಗ್ರಹ'], retro: ['retrograde', 'ವಕ್ರ'], dasha: ['Vimshottari dasha', 'ವಿಂಶೋತ್ತರಿ ದಶೆ']
@@ -1405,7 +1405,12 @@ function load() {
     people, sel: Number.isInteger(v.sel) && v.sel >= -1 && v.sel < people.length ? v.sel : people.length ? 0 : -1   // sel: whose times to show; -1 is general times
   };
 }
-const S = { ...load(), dir: null, find: null, guest: false, chart: null, how: null, edit: null };
+/** What was chosen in Find a good time lasts until this tab is closed. Choices not made by the visitor follow the activity instead. */
+function loadFind() {
+  try { const f = JSON.parse(sessionStorage.getItem(KEY + '-find')), d = x => /^\d{4}-\d\d-\d\d$/.test(x); return f && f.set && ['0', '7', '14', '30', '90', '180', 'pick'].includes(f.span) && d(f.a) && d(f.b) && ['any', 'we', 'wd'].includes(f.days) && (f.from === null || Number.isInteger(f.from)) && Number.isInteger(f.to) ? f : null; } catch (e) { return null; }
+}
+const saveFind = () => { try { sessionStorage.setItem(KEY + '-find', JSON.stringify(S.find)); } catch (e) { } }, resetFind = () => { if (S.find && !S.find.set) S.find = null; };
+const S = { ...load(), dir: null, find: loadFind(), guest: false, chart: null, how: null, edit: null };
 /** Keeps settings in this browser. A city that came from a shared link is not kept. */
 function save() { if (S.guest) return; try { localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, act: S.act, city: S.from === 'guess' ? null : S.city, from: S.from, method: S.method, asked: S.asked, people: S.people, sel: S.sel })); } catch (e) { } }
 
@@ -1431,7 +1436,7 @@ const dt = (l, o) => { const k = l + JSON.stringify(o); return dtf[k] || (dtf[k]
 const noNarrow = s => s.replace(/\u202f/g, ' ');
 const timeIn = (ms, tz) => noNarrow(dt('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(ms)));
 const time = ms => timeIn(ms, S.city.tz);
-const dateFmt = (d, o) => dt(loc(), { timeZone: 'UTC', ...o }).format(new Date(d + 'T12:00Z'));
+const dateFmt = (d, o) => dt(loc(), { timeZone: 'UTC', ...o }).format(new Date(d + 'T12:00Z')).replace(/^(\d+), (?=[\u0c00-\u0c7f])/, '$1 ');       // Telugu dates come as "1, జనవరి"
 const dayLong = d => dateFmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const dayShort = d => dateFmt(d, { weekday: 'short', day: 'numeric', month: 'short' });
 const range = (a, b) => { const x = time(a), y = time(b); return (x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x) + ' – ' + y; };
@@ -1444,8 +1449,8 @@ const masaName = m => (m.adhika ? t('adhika') + ' ' : '') + w(W.masas, m.i);
 const placeName = c => [c.name, c.region && c.region !== c.name ? c.region : '', c.cc === 'GB' ? '' : c.cc].filter(Boolean).join(', ');
 const cityName = c => c.here ? (c.near ? placeName(c.near) : t('here')) : placeName(c);
 const cityShort = c => c.here ? (c.near ? c.near.name : t('here')) : c.name;
-/** The name of the city's time zone: "India Standard Time". Older browsers have only the longer kind of name. */
-const zoneName = () => { const f = n => dt(loc(), { timeZone: S.city.tz, timeZoneName: n }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value; try { return f('longGeneric'); } catch (e) { return f('long'); } };
+/** The name of the city's time zone: "IST" where there is a short one that holds all year, else "Eastern Time". Older browsers have only the longer kind of name. */
+const zoneName = () => { const f = (n, l = loc()) => dt(l, { timeZone: S.city.tz, timeZoneName: n }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value, s = f('short', 'en-IN'); if (/^(?!GMT|UTC)[A-Z]{3,4}$/.test(s)) return s; try { return f('longGeneric'); } catch (e) { return f('long'); } };
 /** Whether clocks in the chosen city show another time than this device, and if so a line that says whose times these are. */
 const away = () => { const n = Date.now(); return S.city.tz !== deviceTz && (time(n) !== timeIn(n, deviceTz) || E.dateIn(n, S.city.tz) !== E.dateIn(n, deviceTz)); };
 const zoneLine = () => away() ? `<p class="zone">${say('zoneT', esc(cityShort(S.city)), zoneName())}</p>` : '';
@@ -1557,7 +1562,7 @@ function locate(onNo) {
   navigator.geolocation.getCurrentPosition(p => {
     const lat = +p.coords.latitude.toFixed(2), lon = +p.coords.longitude.toFixed(2);
     S.city = { here: 1, name: '', lat, lon, tz: deviceTz, near: townAt({ lat, lon }) };
-    S.from = 'gps'; S.asked = true; S.find = null; $('#cityDlg').close(); save(); frame(); if (!$('#bf') && !$('#kf')) render();
+    S.from = 'gps'; S.asked = true; resetFind(); $('#cityDlg').close(); save(); frame(); if (!$('#bf') && !$('#kf')) render();
   }, () => { S.asked = true; save(); if (onNo) onNo(); }, { timeout: 1e4, maximumAge: 6e5 });
 }
 /** First visit: ask for the location. Later visits: refresh it quietly, only if it is in use and already allowed. */
@@ -1570,7 +1575,7 @@ async function autoLocate() {
 function openCity() {
   $('#cityBody').innerHTML = `<h2 id="cityT" tabindex="-1" autofocus>${t('cityDlg')}</h2><p class="acts"><button type="button" class="go" id="locate">${t('locate')}</button> <span id="locmsg" role="status"></span></p>${combo('city', t('orCity'))}
     <h3>${t('popular')}</h3><div class="chips">${POPULAR.map(([n, c]) => `<button type="button" data-city="${n}|${c}">${n}</button>`).join('')}</div><p class="msg">${t('cityWhy')}</p>`;
-  const set = c => { S.city = c; S.from = 'chosen'; S.find = null; $('#cityDlg').close(); update(); };
+  const set = c => { S.city = c; S.from = 'chosen'; resetFind(); $('#cityDlg').close(); update(); };
   $('#city').value = cityName(S.city); cityPicker($('#city'), $('#city-l'), set, () => S.city);
   $('#cityBody').querySelectorAll('[data-city]').forEach(b => { b.onclick = () => { const { name, region, cc, lat, lon, tz } = byName(...b.dataset.city.split('|')); set({ name, region, cc, lat, lon, tz }); }; });
   $('#locate').onclick = () => { $('#locmsg').textContent = '…'; locate(() => { if ($('#locmsg')) $('#locmsg').textContent = t('noLoc'); }); };
@@ -1650,8 +1655,8 @@ function actCard(date, id, isToday) {
 }
 async function showDay(date, id) {
   const mine = ++run, isToday = date === today(), out = $('#out'), d = E.day(date, S.city), now = Date.now(); wins.length = 0;
-  const nav = `<div class="stepper"><a class="step" href="#day/${E.addDays(date, -1)}" aria-label="${t('prev')}">${icon('left')}</a><label class="when"><strong>${isToday ? t('today') : dateFmt(date, { weekday: 'long' })}</strong><span>${dateFmt(date, isToday ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' })}</span><input type="date" id="dd" value="${date}" aria-label="${t('pick')}"></label><a class="step" href="#day/${E.addDays(date, 1)}" aria-label="${t('next')}">${icon('right')}</a></div>${isToday ? '' : `<p class="back"><a href="#today">${t('backToday')}</a></p>`}`;
-  if (!d) { out.innerHTML = nav + `<p class="msg">${t('noSun')}</p>`; return; }
+  const nav = send => `<div class="stepper"><a class="step" href="#day/${E.addDays(date, -1)}" aria-label="${t('prev')}">${icon('left')}</a><label class="when"><strong>${isToday ? t('today') : dateFmt(date, { weekday: 'long' })}</strong><span>${dateFmt(date, isToday ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' })}</span><input type="date" id="dd" value="${date}" aria-label="${t('pick')}"></label>${send}<a class="step" href="#day/${E.addDays(date, 1)}" aria-label="${t('next')}">${icon('right')}</a></div>${isToday ? '' : `<p class="back"><a href="#today">${t('backToday')}</a></p>`}`;
+  if (!d) { out.innerHTML = nav('') + `<p class="msg">${t('noSun')}</p>`; return; }
   // in the evening, look on to midnight so the list agrees with "Right now"
   const G = actOf('other'), end = isToday && now > E.zoned(date, 20 * 60, S.city.tz) ? 1440 : DAY_END, list = E.plan(date, S.city, G, who(), opt(null, end));
   const show = goodOf(list, isToday ? now : 0), bad = badOf(d), around = isToday ? E.plan(date, S.city, G, who(), opt(0, 2160)) : [];
@@ -1661,10 +1666,10 @@ async function showDay(date, id) {
   const fact = (l, v, e) => `<div><dt>${l}</dt><dd>${v}${e ? `<small>${e}</small>` : ''}</dd></div>`, till = (x, l, nm) => x.e < d.next ? `${until(timeOn(x.e, date))}${l[1] ? `, ${t('then')} ${nm(l[1].i)}` : ''}` : t('allDayL');
   const sun = (k, ms) => `<div class="sun" title="${t(k + 'L')}"><dt><span class="vh">${t(k + 'L')}</span>${icon(k)}</dt><dd>${time(ms)}</dd></div>`;      // one line: the icon stands for the word
   const box = isToday && !id ? nowHtml(around) : '', slot = show.length || /nextg/i.test(box) ? '' : '<p id="nextG" hidden></p>';
-  out.innerHTML = `${nav}${whoBar()}${isToday && S.from === 'guess' ? `<p class="guess">${say('from', esc(cityShort(S.city)))} <button type="button" class="link" data-city-open>${t('notThere')}</button></p>` : ''}${zoneLine()}<p id="festNow" class="festnow" hidden></p>
+  out.innerHTML = `${nav(waIcon(dayMessage(d, []), t(isToday ? 'sendToday' : 'sendDay'), 'send'))}${whoBar()}${isToday && S.from === 'guess' ? `<p class="guess">${say('from', esc(cityShort(S.city)))} <button type="button" class="link" data-city-open>${t('notThere')}</button></p>` : ''}${zoneLine()}<p id="festNow" class="festnow" hidden></p>
     <div class="cols"><div class="stack">${id ? actCard(date, id, isToday) : ''}${box}${box ? `<p class="goto">${t('planT')} <a href="#find">${t('findT')}</a></p>` : ''}
       <dl class="facts">${fact(t('tithiL'), tithiName(T.i), till(T, D.tithi, tithiName))}${fact(t('starL'), w(W.stars, N.i), till(N, D.nak, i => w(W.stars, i)))}${sun('rise', d.rise)}${sun('set', d.set)}</dl>
-      ${forWhom()}<section class="times"><div><div class="rule head"><h2 class="ok">${goodHead(show, isToday)}</h2>${waIcon(dayMessage(d, []), t(isToday ? 'sendToday' : 'sendDay'), 'send')}</div>${show.length ? `<ul class="wins">${show.map(x => `<li><span>${range(x.s, x.e)}</span> ${grade(x.grade)}</li>`).join('')}</ul>${show[0].grade === 2 ? `<p class="msg">${t(isToday ? 'fairL' : 'fairN')}</p>` : ''}` : `<p class="msg">${t(isToday ? 'noneToday' : 'none')}</p>${slot}`}</div>
+      ${forWhom()}<section class="times"><div><h2 class="rule ok">${goodHead(show, isToday)}</h2>${show.length ? `<ul class="wins">${show.map(x => `<li><span>${range(x.s, x.e)}</span> ${grade(x.grade)}</li>`).join('')}</ul>${show[0].grade === 2 ? `<p class="msg">${t(isToday ? 'fairL' : 'fairN')}</p>` : ''}` : `<p class="msg">${t(isToday ? 'noneToday' : 'none')}</p>${slot}`}</div>
       <div><h2 class="rule bad">${t('avoidT')}</h2><ul class="wins">${bad.map(a => `<li${isToday && a.e < now ? ' class="past"' : ''}><span>${rangeOn(a.s, a.e, date)}</span> <small>${a.names.join(', ')}</small></li>`).join('')}</ul></div></section>${strip(d, list, isToday)}</div>
     <div class="stack"><section class="plan"><h2>${t('planT')}</h2><div class="chips">${['apply', 'interview', 'job', 'vehicle', 'gruha', 'travel'].map(a => `<a href="#find/${a}">${actName(a)}</a>`).join('')}<a href="#find">${t('moreActs')}</a></div></section>
       ${personal(D)}<section id="soon"></section></div></div>
@@ -1692,12 +1697,13 @@ function showMarriage() {
 }
 function showFind(id) {
   if (id === 'marriage') { showMarriage(); return; }
-  if (isAct(id) && id !== S.act) { S.act = id; S.find = null; save(); }
+  if (isAct(id) && id !== S.act) { S.act = id; resetFind(); save(); }
   const A = actOf(S.act), f = S.find || (S.find = { span: A.light ? '7' : A.major ? '180' : '30', a: today(), b: E.addDays(today(), 30), days: 'any', from: null, to: DAY_END });
+  if (f.a < today()) f.a = today(); if (f.b < f.a) f.b = E.addDays(f.a, 30);       // dates kept from an earlier day
   $('#out').innerHTML = `<h1 class="title">${t('findT')}</h1><form id="ff" class="form">
     ${whatBox(S.act)}
     ${A.travel ? `<label class="wide">${t('dir')}<select name="dir">${opts([['', t('anyDir')], ...W.dirs.map((x, i) => [i, x[S.lang]])], S.dir)}</select></label>` : ''}
-    <label class="wide">${t('when')}<select name="span">${opts([['0', t('today')], ['7', t('w7')], ['30', t('w30')], ['90', t('w90')], ['180', t('w180')], ['pick', t('wPick')]], f.span)}</select></label>
+    <label class="wide">${t('when')}<select name="span">${opts([['0', t('today')], ['7', t('w7')], ['14', t('w14')], ['30', t('w30')], ['90', t('w90')], ['180', t('w180')], ['pick', t('wPick')]], f.span)}</select></label>
     ${f.span === 'pick' ? `<label>${t('from')}<input type="date" name="a" value="${f.a}" required></label><label>${t('to')}<input type="date" name="b" value="${f.b}" required></label>` : ''}
     ${S.people.length ? `<div class="wide">${whoBar()}</div>` : `<p class="wide whose">${t('noStarF')} <a href="#star">${t('addStar')}</a></p>`}
     <details class="wide"${f.days !== 'any' || f.from != null || f.to !== DAY_END ? ' open' : ''}><summary>${t('limits')}</summary><div class="form in"><label class="wide">${t('days')}<select name="days">${opts([['any', t('anyDay')], ['we', t('weekend')], ['wd', t('weekdays')]], f.days)}</select></label>
@@ -1707,7 +1713,7 @@ function showFind(id) {
   $('#ff').onchange = e => {
     const v = new FormData($('#ff')), n = e.target.name;
     if (n === 'act') { location.hash = '#find/' + v.get('act'); return; }
-    Object.assign(f, { span: v.get('span'), days: v.get('days'), from: v.get('from') === '' ? null : +v.get('from'), to: +v.get('to') }); if (v.get('a')) f.a = v.get('a'); if (v.get('b')) f.b = v.get('b');
+    Object.assign(f, { span: v.get('span'), days: v.get('days'), from: v.get('from') === '' ? null : +v.get('from'), to: +v.get('to') }); if (v.get('a')) f.a = v.get('a'); if (v.get('b')) f.b = v.get('b'); if (n !== 'dir') { f.set = true; saveFind(); }
     if (n === 'dir') S.dir = v.get('dir') === '' ? null : +v.get('dir');
     if (n === 'span') { showFind(); $('#ff [name=span]').focus(); } else search();
   };
@@ -1758,9 +1764,9 @@ async function showMonth(ym) {
     ${days.map(({ x, d, f, v }) => { const k = v.find(q => q.id === 'pou' || q.id === 'ama'), T = d && d.tithi[0].i, label = [dayLong(x), d && tithiName(T), ...[...f, ...v].map(q => fest(q.id))].filter(Boolean).join(', ');
       return `<a href="#day/${x}" class="cell${f.length ? ' fest' : ''}${x === now ? ' is' : ''}"${x === now ? ' aria-current="date"' : ''} aria-label="${esc(label)}"><b>${+x.slice(8)}</b>${k ? `<i class="moon ${k.id}"></i>` : ''}<small>${f.length ? f.map(q => fest(q.id)).join(', ') : v.length ? fest(v[0].id) : d ? w(W.tithis, T === 29 ? 15 : T % 15) : ''}</small>${v.length && !f.length ? '<u></u>' : ''}</a>`; }).join('')}</div>
     <p class="key"><span><i class="kf"></i>${t('festK')}</span><span><i class="kv"></i>${t('vratK')}</span><span><i class="moon pou"></i>${fest('pou')}</span><span><i class="moon ama"></i>${fest('ama')}</span></p>`;
-  out.innerHTML = `<h1 class="vh">${t('navCal')}</h1>${cur ? '' : head}<div class="cols">${cur ? `<section><h2 class="rule">${t('coming')}</h2>${listAbout(coming, true)}${years}</section><section>${head}${grid}</section>
+  out.innerHTML = `<h1 class="vh">${t('navCal')}</h1>${cur ? '' : head}<div class="cols">${cur ? `<section><h2 class="rule">${t('coming')} <small>${esc(cityShort(S.city))}</small></h2>${listAbout(coming, true)}${years}</section><section>${head}${grid}</section>
     <section class="full"><h2 class="rule">${t('vrat30')}</h2>${listAbout(vrats, true)}${starsH}` : `<section>${grid}</section>
-    <section><h2 class="rule">${t('festT')}</h2>${big.length ? listAbout(big) : `<p class="msg">${t('noFest')}</p>`}${years}<h2 class="rule gap">${t('vratT')}</h2>${listAbout(small)}${starsH}`}
+    <section><h2 class="rule">${t('festT')} <small>${esc(cityShort(S.city))}</small></h2>${big.length ? listAbout(big) : `<p class="msg">${t('noFest')}</p>`}${years}<h2 class="rule gap">${t('vratT')}</h2>${listAbout(small)}${starsH}`}
     <p class="msg">${t('festNote')}</p></section></div>`;
   if (mine !== run) return;
 }
@@ -1864,20 +1870,27 @@ function shareText(q, b, p) {
     r && `${t('dasha')}: ${w(W.planets, r.m.planet)}, ${w(W.planets, r.a.planet)} (${until(monthYear(r.a.e))})`, '', f(b.planets), '', t('by_' + S.method), Site.url].filter(x => x != null && x !== false).join('\n');
 }
 /** The whole page for one birth. p is the saved person it belongs to, if any. */
+/** Buttons that keep a new chart. Each says whose record it changes; a person already saved changes only by their own button. */
+function keepHtml() {
+  const { of, not } = S.chart, p = of || not, btn = (k, c, l) => `<button type="button" class="${c}" data-keep="${k}">${l}</button>`;
+  if (!p) return btn('new', 'go', t('saveJ'));
+  const upd = say('updP', esc(personName(p))), add = t('saveNew'); return of ? btn('of', 'go', upd) + btn('new', 'link', add) : btn('new', 'go', add) + btn('of', 'link', upd);
+}
 function chartHtml(q, p) {
   const b = E.birth(q.date, q.min, q.city), now = Date.now(), used = p && p.star === b.star && p.pada === b.pada, nb = b.masa.adhika ? null : E.tithiDay(b.masa.i, b.tithi, today(), S.city), warn = [], mine = p ? E.rashisOf(p) : [b.rashi], rs = mine.includes(b.rashi) ? [b.rashi] : mine;     // the saved star decides the rashi, as it does for good times
   // people are often told a star that the birth details do not give; the page then leads with theirs and says what follows which
+  const useT = x => p ? say('useFor', esc(personName(p)), starPada(x.star, x.pada)) : t('useO');
   const alt = b.alt = !!p && (p.star !== b.star || !mine.includes(b.rashi)), own = alt ? p : b, L = W.letters[own.star][S.lang].split(' ');
   if (b.edge != null) warn.push(say('edge', w(W.stars, b.edge)));
   const o = E.using(otherMethod(), () => E.birth(q.date, q.min, q.city)), same = o.star === b.star && o.pada === b.pada;
-  const two = same ? '' : `<div class="other"><p>${t('gives_' + otherMethod())} <strong>${starPada(o.star, o.pada)}</strong>, ${w(W.rashis, o.rashi)} ${t('rashi').toLowerCase()}.</p><p class="msg">${t('bothWhy')}</p>${alt && p.star === o.star && p.pada === o.pada ? '' : `<p class="acts"><button type="button" class="link" data-use="${o.star},${o.pada}">${t('useO')}</button></p>`}</div>`;
+  const two = same ? '' : `<div class="other"><p>${t('gives_' + otherMethod())} <strong>${starPada(o.star, o.pada)}</strong>, ${w(W.rashis, o.rashi)} ${t('rashi').toLowerCase()}.</p><p class="msg">${t('bothWhy')}</p>${alt && p.star === o.star && p.pada === o.pada ? '' : `<p class="acts"><button type="button" class="link" data-use="${o.star},${o.pada}">${useT(o)}</button></p>`}</div>`;
   const lagna = `${w(W.rashis, b.lagna.rashi)} ${t('lagna').toLowerCase()}${b.lagnaEdge != null ? ` <small>(${say('lagnaEdge', w(W.rashis, b.lagnaEdge))})</small>` : ''}`, rashiOf = w(W.rashis, b.rashi) + ' ' + t('rashi').toLowerCase();
-  const head = alt ? `<h2 class="big">${starPada(p.star, p.pada)}</h2><p class="padam">${rashiName(p)} <small>(${t('yourStar')})</small></p><div class="alt"><p>${t('birthGives')} <strong>${starPada(b.star, b.pada)}</strong>, ${rashiOf}, ${lagna}.</p><p>${t('altWhy')}</p><p class="acts"><button type="button" class="link" data-use="${b.star},${b.pada}">${say('useB', w(W.stars, b.star))}</button></p></div>`
+  const head = alt ? `<h2 class="big">${starPada(p.star, p.pada)}</h2><p class="padam">${rashiName(p)} <small>(${t('yourStar')})</small></p><div class="alt"><p>${t('birthGives')} <strong>${starPada(b.star, b.pada)}</strong>, ${rashiOf}, ${lagna}.</p><p>${t('altWhy')}</p><p class="acts"><button type="button" class="link" data-use="${b.star},${b.pada}">${useT(b)}</button></p></div>`
     : `<h2 class="big">${w(W.stars, b.star)}</h2><p class="padam">${t('padam')} ${b.pada + 1}, ${rashiOf} · ${lagna}</p>`;
   const D = b.dashas, cur = D.find(x => now >= x.s && now < x.e), sub = cur && cur.sub.find(x => now >= x.s && now < x.e);
   return `<h1 class="title">${t('titleJ')}</h1>${whoBar(false, !p)}
     <div class="sum gap"><p>${q.name ? esc(q.name) + ', ' : ''}${dayLong(q.date)}, ${timeIn(b.t, q.city.tz)}, ${esc(cityName(q.city))}</p>${head}${same ? '' : `<p class="msg">${t('by_' + S.method)}</p>`}
-    ${warn.map(x => `<p class="warn">${x}</p>`).join('')}<p class="acts">${S.chart ? `<button type="button" class="go" data-keep>${t('saveJ')}</button>` : used ? `<span class="ok">✓ ${t('using')}</span>` : ''}${p && !used && !alt ? `<span>${t('savedIs')} <strong>${starPada(p.star, p.pada)}</strong></span><button type="button" class="link" data-use="${b.star},${b.pada}">${t('useO')}</button>` : ''}<button type="button" class="link" data-edit>${t('editB')}</button>${p && p.birth && !S.chart ? `<button type="button" class="link" data-forget>${t('forget')}</button>` : ''}</p>${S.chart ? `<p class="msg">${t('saveWhy')}</p>` : ''}${two}</div>
+    ${warn.map(x => `<p class="warn">${x}</p>`).join('')}<p class="acts">${S.chart ? keepHtml() : used ? `<span class="ok">✓ ${t('using')}</span>` : ''}${p && !used && !alt ? `<span>${t('savedIs')} <strong>${starPada(p.star, p.pada)}</strong></span><button type="button" class="link" data-use="${b.star},${b.pada}">${useT(b)}</button>` : ''}<button type="button" class="link" data-edit>${t('editB')}</button>${p && p.birth && !S.chart ? `<button type="button" class="link" data-forget>${t('forget')}</button>` : ''}</p>${S.chart ? `<p class="msg">${t('saveWhy')}</p>` : ''}${two}</div>
     ${readingHtml(rs, b, o)}${ugadiHtml(rs)}
     <section class="part"><h2 class="rule">${t('chakram')}</h2><div class="charts">${chakram(b, t('rashiC'), p => p.rashi)}</div><p class="msg">${alt ? t('fromB') + ' ' : ''}${t('chHow')}</p>
     <details class="noprint"><summary>${t('houseT')}</summary>${housesHtml(b)}</details>
@@ -1902,15 +1915,19 @@ function told(q, star, pada) {
     : say(...(other ? ['otherDay', dm(other)] : flip ? ['ampm'] : gap < 4 * 36e5 ? ['small'] : ['big']));
   return `<p>${say('ran', name, f(x.s), f(x.e))}${gap ? ' ' + say(at < x.s ? 'after' : 'before', len) : ''}</p><p class="warn">${why}</p><p class="acts"><button type="button" class="go" data-use="${star},${pada == null ? '' : pada}">${t('useTold')}</button></p><p class="msg">${t('toldN')}</p>`;
 }
+/** The person whose jathakam page is open, if any. */
+const chartFor = () => route().view === 'jathakam' ? S.chart ? S.chart.of || S.chart.not : who()[0] || null : null;
+/** Birth details belong to that person only while the name in the form is still theirs. Another name, or none, means someone else. */
+const isTheirs = (p, name) => !!p && sameName(p.name, name);
 let bcity = null;
 const birthForm = v => `<form id="bf" class="form"><label>${t('dob')}<input type="date" name="date" min="1900-01-01" max="${today()}" value="${v.date || ''}" required></label><label>${t('tob')}<input type="time" name="time" value="${v.min == null ? '' : String(Math.floor(v.min / 60)).padStart(2, '0') + ':' + String(v.min % 60).padStart(2, '0')}"></label>
-    <label class="chk wide"><input type="checkbox" name="un"><span>${t('noTime')}</span></label><p class="msg wide" id="unN" role="status"></p><div class="wide">${combo('bp', t('pob'))}</div><label class="wide">${nameLabel(route().view === 'jathakam' ? S.chart ? S.chart.of : who()[0] : null)}<input name="name" maxlength="30" autocomplete="off" value="${esc(v.name || '')}"></label><p class="msg wide">${t('priv2')}</p><button class="go wide">${t(v.saved ? 'saveCh' : route().view === 'jathakam' ? 'showJ' : 'calc')}</button></form><div id="bres" role="status"></div>`;
+    <label class="chk wide"><input type="checkbox" name="un"><span>${t('noTime')}</span></label><div class="wide">${combo('bp', t('pob'))}</div><label class="wide">${nameLabel(chartFor())}<input name="name" maxlength="30" autocomplete="off" value="${esc(v.name || '')}"></label><p class="msg wide">${t('priv2')}</p><button class="go wide">${t(v.saved ? 'saveCh' : route().view === 'jathakam' ? 'showJ' : 'calc')}</button></form><div id="bres" role="status"></div>`;
 /** Connects the birth form. A finished form opens My jathakam. */
 function wireBirth(v) {
   const f = $('#bf'); if (!f) return; bcity = v.city || null;
   $('#bp').value = bcity ? cityName(bcity) : ''; cityPicker($('#bp'), $('#bp-l'), c => { bcity = c; $('#bp').value = cityName(c); }, () => bcity);
   const go = f.querySelector('.go'), usual = go.textContent;
-  f.un.onchange = () => { const no = f.un.checked; f.time.disabled = no; $('#unN').textContent = no ? t('noTimeN') : ''; go.textContent = no ? t('calc') : usual; };
+  f.un.onchange = () => { const no = f.un.checked; f.time.disabled = no; go.textContent = no ? t('calc') : usual; };
   f.onsubmit = e => {
     e.preventDefault(); const nm = f.querySelector('[name=name]').value.trim();
     if (!f.date.value || !bcity || (!f.un.checked && !f.time.value)) { $('#bres').innerHTML = `<p class="warn">${t('fill')}</p>`; return; }
@@ -1920,16 +1937,16 @@ function wireBirth(v) {
       $('#bres').innerHTML = `${o.length > 1 ? `<p>${t('twoStars')}</p>` : ''}<ul class="wins">${o.map(x => `<li><span><strong>${w(W.stars, x.star)}</strong> <small>${timeIn(x.s, bcity.tz)} – ${timeIn(x.e, bcity.tz)}</small></span><button type="button" class="link" data-use="${x.star},">${t('use')}</button></li>`).join('')}</ul>`; return;
     }
     // a change to saved details is saved; a new chart is shown first and saved from there
-    const p = route().view === 'jathakam' ? S.chart ? S.chart.of : who()[0] : null;
-    if (v.saved) saveBirth(rec, p); else { S.chart = { ...rec, of: p || null }; S.how = null; }
+    const p = chartFor(), mine = isTheirs(p, nm);
+    if (v.saved && mine) saveBirth(rec, p); else { S.chart = { ...rec, of: mine ? p : null, not: mine ? null : p }; S.how = null; }
     if (route().view === 'jathakam') { showJathakam(); scrollTo(0, 0); } else location.hash = '#jathakam';
   };
 }
-/** Stores birth details with a saved person, or as a new person. False when there is no room for another. */
+/** Stores birth details with a saved person, whose own name stays, or as a new person. False when there is no room for another. */
 function saveBirth(rec, p) {
   const calc = b => E.birth(b.date, b.min, b.city), now = calc(rec), fits = c => p.star === c.star && (p.pada == null || p.pada === c.pada);
   if (!p && S.people.length >= MOST) return false;
-  if (p) { if (fits(p.birth ? calc(p.birth) : now)) { p.star = now.star; p.pada = now.pada; } p.name = rec.name || p.name; p.birth = birthOf(rec); }   // a star the family gave is left alone
+  if (p) { if (fits(p.birth ? calc(p.birth) : now)) { p.star = now.star; p.pada = now.pada; } p.name = p.name || rec.name; p.birth = birthOf(rec); }   // a star the family gave is left alone
   else { S.people.push(p = { star: now.star, pada: now.pada, name: rec.name, birth: birthOf(rec) }); }
   S.sel = S.people.indexOf(p); S.chart = S.how = null; save(); return true;
 }
@@ -1996,16 +2013,16 @@ $('#out').addEventListener('click', e => {
   else if ('cancel' in s) { S.edit = null; showStar(); scrollTo(0, 0); }
   else if (s.rem) {
     const i = +s.rem; if (!confirm(say('askRem', personName(S.people[i])))) return;
-    if (S.chart && S.chart.of === S.people[i]) S.chart = null; S.people.splice(i, 1); S.edit = null; S.sel = S.sel === i ? (S.people.length ? 0 : -1) : S.sel > i ? S.sel - 1 : S.sel; save(); showStar();
+    if (S.chart && [S.chart.of, S.chart.not].includes(S.people[i])) S.chart = null; S.people.splice(i, 1); S.edit = null; S.sel = S.sel === i ? (S.people.length ? 0 : -1) : S.sel > i ? S.sel - 1 : S.sel; save(); showStar();
   }
   else if (s.how) { S.how = s.how; showStar(); $(`[data-how=${s.how}]`).focus(); }
   else if ('copy' in s) saveCopy();
   else if ('edit' in s) { S.how = 'edit'; showJathakam(); scrollTo(0, 0); }
-  else if ('keep' in s) tellSaved(!saveBirth(S.chart, S.chart.of));
+  else if (s.keep) tellSaved(!saveBirth(S.chart, s.keep === 'of' ? S.chart.of || S.chart.not : null));
   else if ('forget' in s) { who()[0].birth = null; save(); showJathakam(); scrollTo(0, 0); }
   else if ('print' in s) print();
   else {
-    const [star, pada] = s.use.split(',').map(x => x === '' ? null : +x), f = $('#bf'), p = route().view === 'jathakam' ? S.chart ? S.chart.of : who()[0] : null;
+    const [star, pada] = s.use.split(',').map(x => x === '' ? null : +x), f = $('#bf'), at = chartFor(), p = f ? isTheirs(at, f.querySelector('[name=name]').value.trim()) ? at : null : S.chart ? S.chart.of : at;
     const birth = !f && S.chart ? birthOf(S.chart) : null;         // a star chosen on a chart is saved with that chart
     if (p) { p.star = star; p.pada = pada; if (birth) p.birth = birth; S.chart = S.how = null; save(); showJathakam(); scrollTo(0, 0); } else addPerson(star, pada, f ? f.querySelector('[name=name]').value.trim() : (S.chart || {}).name || '', birth);
   }
